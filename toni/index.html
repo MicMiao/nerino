@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Su o giù? · I toni con Nerino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Atkinson+Hyperlegible:wght@400;700&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@700&display=swap">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  :root { --up: #2f6a5a; --up-soft: #d9e7e0; --down: #b3392b; --down-soft: #f4dcd6; --t1: #3a6ea5; --t3: #8a5fb0; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-ui); }
+  main { max-width: 720px; margin: 0 auto; padding-block: calc(16px + env(safe-area-inset-top, 0px)) 48px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px; }
+  .back { color: var(--jade); font-weight: 700; text-decoration: none; justify-self: start; }
+  h1 { margin: 0; font: 400 clamp(2.4rem, 10vw, 3.6rem)/1 var(--font-brush); color: var(--jade-deep); }
+  h1 small { display: block; font: 700 1rem/1.4 var(--font-ui); color: var(--ink-soft); margin-top: 6px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tabs button { flex: 1 1 140px; min-height: 46px; background: transparent; color: var(--jade); }
+  .tabs button[aria-pressed="true"] { background: var(--jade); color: #fff; }
+  .tip { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tip div { border-radius: 14px; padding: 10px 12px; line-height: 1.35; font-size: 0.95rem; }
+  .tip .u { background: var(--up-soft); } .tip .d { background: var(--down-soft); }
+  .tip b { display: block; font-size: 1.05rem; }
+  /* The pond: ten lily pads to the lotus */
+  .pond { position: relative; background: linear-gradient(#a9ddd6, #5aa6b3); border-radius: 20px; padding: 14px 10px 10px; overflow: hidden; }
+  .pads { display: grid; grid-template-columns: repeat(11, 1fr); align-items: end; gap: 2px; height: 86px; position: relative; }
+  .pad { height: 14px; border-radius: 50%; background: #6dab50; border: 2px solid #467f36; }
+  .pad.done { background: #8fd06b; }
+  .pad.miss { background: #c9b7a0; border-color: #8c8576; }
+  .lotus { font-size: 1.6rem; text-align: center; line-height: 14px; }
+  #nerino { position: absolute; bottom: 12px; width: 64px; height: 44px; transition: left 0.45s cubic-bezier(.3,1.6,.5,1); }
+  #nerino.hop { animation: hop 0.45s ease-out; }
+  @keyframes hop { 40% { transform: translateY(-34px); } }
+  .count { display: flex; justify-content: space-between; color: #fff; font-weight: 700; margin-top: 8px; text-shadow: 0 1px 2px #0005; font-variant-numeric: tabular-nums; }
+  /* The question */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; display: grid; gap: 14px; justify-items: center; text-align: center; }
+  .listen { min-height: 64px; min-width: 200px; font-size: 1.2rem; border-radius: 999px; display: inline-flex; gap: 10px; align-items: center; justify-content: center; }
+  .listen svg { width: 26px; height: 26px; fill: currentColor; }
+  .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+  .answers.four { grid-template-columns: repeat(4, 1fr); }
+  .ans { min-height: 96px; display: grid; justify-items: center; gap: 4px; border-radius: 18px; font-size: 1.05rem; background: var(--paper); color: var(--ink); border: 3px solid var(--line); padding: 8px 4px; }
+  .ans svg { width: 56px; height: 36px; }
+  .ans:hover { background: var(--paper-deep); border-color: var(--ink-faint); }
+  .ans.right { background: var(--up-soft); border-color: var(--up); }
+  .ans.wrong { background: var(--down-soft); border-color: var(--down); }
+  .answers.four .ans { min-height: 84px; font-size: 0.95rem; }
+  .result { display: grid; gap: 6px; justify-items: center; min-height: 0; }
+  .result[hidden] { display: none; }
+  .verdict { margin: 0; font-size: 1.3rem; font-weight: 700; }
+  .verdict.ok { color: var(--up); } .verdict.no { color: var(--down); }
+  .syll { font: 700 2.6rem/1.1 "Noto Serif SC", serif; }
+  .syll span { display: block; font: 700 1.3rem var(--font-ui); color: var(--jade); }
+  .mean { color: var(--ink-soft); font-style: italic; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .pair { display: flex; gap: 10px; }
+  .pair button { min-width: 120px; }
+  .pair button.on { outline: 4px solid #f6c445; }
+  .keys { font-size: 0.85rem; color: var(--ink-soft); text-align: center; }
+  kbd { font: 700 0.8rem var(--font-ui); background: var(--paper-deep); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+  /* End and the study grid */
+  .end h2 { margin: 0; font-size: 1.6rem; }
+  .stars { font-size: 2.4rem; letter-spacing: 4px; color: #d9a21c; }
+  .grid { display: grid; grid-template-columns: auto repeat(4, 1fr); gap: 6px; align-items: center; }
+  .grid .h { font-size: 0.8rem; font-weight: 700; color: var(--ink-soft); text-align: center; }
+  .grid button { min-height: 52px; padding: 4px; background: var(--card); color: var(--ink); border: 2px solid var(--line); display: grid; line-height: 1.15; }
+  .grid button b { font: 700 1.3rem "Noto Serif SC", serif; }
+  .grid button small { font-size: 0.85rem; color: var(--jade); font-weight: 700; }
+  .grid button.on { border-color: #d9a21c; background: #fdf3d6; }
+  .grid .pairbtn { min-height: 40px; font-size: 0.8rem; background: transparent; color: var(--jade); border-color: var(--jade); }
+  .c1 { color: var(--t1); } .c2 { color: var(--up); } .c3 { color: var(--t3); } .c4 { color: var(--down); }
+  @media (max-width: 420px) { .answers.four .ans span.lbl { display: none; } }
+  @media (prefers-reduced-motion: reduce) { #nerino { transition: none; } #nerino.hop { animation: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="contour-1" viewBox="0 0 60 40"><path d="M6 8H54" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></symbol>
+    <symbol id="contour-2" viewBox="0 0 60 40"><path d="M6 24L54 6" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M44 4L55 6L50 16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="contour-3" viewBox="0 0 60 40"><path d="M6 20Q22 40 34 34T54 10" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></symbol>
+    <symbol id="contour-4" viewBox="0 0 60 40"><path d="M6 6L54 34" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M44 36L55 34L52 24" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></symbol>
+  </defs>
+</svg>
+<main>
+  <a class="back" href="../">← Nerino</a>
+  <header><h1>Su o giù?<small>Allena l’orecchio ai toni · 第二声还是第四声？</small></h1></header>
+
+  <nav class="tabs" aria-label="Modalità">
+    <button type="button" data-mode="duo" aria-pressed="true">2° o 4°?</button>
+    <button type="button" data-mode="all" aria-pressed="false">Tutti e 4</button>
+    <button type="button" data-mode="study" aria-pressed="false">Ascolta e impara</button>
+  </nav>
+
+  <section class="tip" id="tip">
+    <div class="u"><b class="c2">2° tono ↗ sale</b>Come quando non hai capito: «Eh?»</div>
+    <div class="d"><b class="c4">4° tono ↘ scende</b>Come un «No!» deciso, o «Basta!»</div>
+  </section>
+
+  <section id="game">
+    <div class="pond" aria-hidden="true">
+      <div class="pads" id="pads"></div>
+      <svg id="nerino" viewBox="0 0 220 150"><g transform="translate(220 0) scale(-1 1)"><use href="../art/cast.svg#tp-legs2"/></g></svg>
+      <div class="count"><span id="qnum">Domanda 1 di 10</span><span id="score">0 giuste</span></div>
+    </div>
+
+    <div class="card" id="card" style="margin-top:14px">
+      <button type="button" class="listen" id="listen"><svg><use href="#speaker"/></svg><span id="listen-lbl">Ascolta</span></button>
+      <div class="answers" id="answers"></div>
+      <div class="result" id="result" hidden>
+        <p class="verdict" id="verdict"></p>
+        <div class="syll" id="syll"></div>
+        <div class="mean" id="mean"></div>
+        <div class="row" id="compare"></div>
+        <button type="button" id="next">Avanti</button>
+      </div>
+      <p class="keys" id="keys"><kbd>Spazio</kbd> riascolta · <kbd>←</kbd> sale (2°) · <kbd>→</kbd> scende (4°) · <kbd>Invio</kbd> avanti</p>
+    </div>
+
+    <div class="card end" id="end" hidden style="margin-top:14px">
+      <h2 id="end-title"></h2>
+      <div class="stars" id="stars"></div>
+      <p id="end-text" style="margin:0"></p>
+      <button type="button" id="again">Gioca ancora</button>
+    </div>
+  </section>
+
+  <section id="study" hidden>
+    <div class="card" style="justify-items:stretch">
+      <p style="margin:0">Tocca una sillaba per sentirla. «2 ↔ 4» fa sentire il 2° e il 4° tono uno dopo l’altro.</p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+</main>
+<script>
+const SETS = [[["shi1", "诗", "shī", "poesia"], ["shi2", "十", "shí", "dieci"], ["shi3", "史", "shǐ", "storia"], ["shi4", "是", "shì", "essere"]], [["xie1", "些", "xiē", "alcuni (一些)"], ["xie2", "鞋", "xié", "scarpa"], ["xie3", "写", "xiě", "scrivere"], ["xie4", "谢", "xiè", "ringraziare (谢谢)"]], [["yi1", "衣", "yī", "vestito"], ["yi2", "姨", "yí", "zia (materna)"], ["yi3", "椅", "yǐ", "sedia"], ["yi4", "意", "yì", "significato"]], [["tang1", "汤", "tāng", "zuppa, brodo"], ["tang2", "糖", "táng", "zucchero, caramella"], ["tang3", "躺", "tǎng", "sdraiarsi"], ["tang4", "烫", "tàng", "scottante, bollente"]], [["tong1", "通", "tōng", "passare attraverso"], ["tong2", "同", "tóng", "uguale (同学: compagno)"], ["tong3", "桶", "tǒng", "secchio"], ["tong4", "痛", "tòng", "dolore"]], [["yuan1", "冤", "yuān", "ingiustizia, torto"], ["yuan2", "园", "yuán", "giardino, parco"], ["yuan3", "远", "yuǎn", "lontano"], ["yuan4", "院", "yuàn", "cortile"]], [["qian1", "千", "qiān", "mille"], ["qian2", "前", "qián", "davanti, prima"], ["qian3", "浅", "qiǎn", "poco profondo"], ["qian4", "欠", "qiàn", "dovere (un debito)"]], [["wan1", "弯", "wān", "curvo, piegato"], ["wan2", "玩", "wán", "giocare"], ["wan3", "碗", "wǎn", "ciotola"], ["wan4", "万", "wàn", "diecimila"]], [["qing1", "青", "qīng", "verde-azzurro"], ["qing2", "晴", "qíng", "sereno (il cielo)"], ["qing3", "请", "qǐng", "prego, per favore (请坐)"], ["qing4", "庆", "qìng", "festeggiare"]], [["xian1", "先", "xiān", "prima (先生 signore)"], ["xian2", "闲", "xián", "libero, senza impegni"], ["xian3", "险", "xiǎn", "pericoloso"], ["xian4", "现", "xiàn", "adesso (现在)"]]];
+const ROUND = 10;
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+const toneOf = (id) => Number(id.slice(-1));
+const ITEMS = SETS.flatMap((set) => set.map(([id, zh, py, it]) => ({ id, zh, py, it, tone: toneOf(id), set })));
+const NAMES = { 1: '1° tono →', 2: '2° tono ↗', 3: '3° tono ↘↗', 4: '4° tono ↘' };
+const SHORT = { 1: 'piatto', 2: 'sale', 3: 'scende e sale', 4: 'scende' };
+
+// ---- Sound: the recordings, and two little effects -------------------------------------------
+const cache = new Map();
+function audioFor(id) {
+  if (!cache.has(id)) { const a = new Audio(`audio/${id}.mp3`); a.preload = 'auto'; cache.set(id, a); }
+  return cache.get(id);
+}
+let playing = null;
+function play(id) {
+  return new Promise((resolve) => {
+    if (playing) { playing.pause(); playing.currentTime = 0; }
+    const a = audioFor(id); playing = a; a.currentTime = 0;
+    a.onended = () => resolve(); a.onerror = () => resolve();
+    a.play().catch(() => resolve());
+  });
+}
+let ctx = null;
+function blip(up) {
+  try {
+    ctx ||= new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+    o.type = 'sine';
+    o.frequency.setValueAtTime(up ? 520 : 300, t);
+    o.frequency.exponentialRampToValueAtTime(up ? 900 : 180, t + 0.18);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.15, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 0.3);
+  } catch {}
+}
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// ---- The game ---------------------------------------------------------------------------------
+let mode = 'duo', round = [], qi = 0, right = 0, answered = false, results = [];
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function newRound() {
+  // 2° o 4°: five of each, from different syllables. Tutti e 4: a mix of all, no tone more than three times.
+  const pool = shuffle(ITEMS.filter((x) => (mode === 'duo' ? x.tone === 2 || x.tone === 4 : true)));
+  if (mode === 'duo') {
+    const twos = pool.filter((x) => x.tone === 2).slice(0, ROUND / 2), fours = pool.filter((x) => x.tone === 4).slice(0, ROUND / 2);
+    round = shuffle([...twos, ...fours]);
+  } else {
+    const per = { 1: 0, 2: 0, 3: 0, 4: 0 }; round = [];
+    for (const x of pool) { if (round.length === ROUND) break; if (per[x.tone] < 3) { per[x.tone]++; round.push(x); } }
+  }
+  qi = 0; right = 0; results = [];
+  drawPads(); $('end').hidden = true; $('card').hidden = false;
+  ask();
+}
+function drawPads() {
+  const pads = $('pads'); pads.replaceChildren();
+  for (let i = 0; i < ROUND; i++) { const p = el('div', 'pad' + (results[i] === true ? ' done' : results[i] === false ? ' miss' : '')); pads.append(p); }
+  pads.append(el('div', 'lotus', '🪷'));
+  const w = pads.clientWidth / (ROUND + 1);
+  $('nerino').style.left = `${10 + Math.max(0, right - 0.5) * w + (right ? 0 : -8)}px`;
+  $('qnum').textContent = `Domanda ${Math.min(qi + 1, ROUND)} di ${ROUND}`;
+  $('score').textContent = `${right} ${right === 1 ? 'giusta' : 'giuste'}`;
+}
+function answerButtons() {
+  const box = $('answers'); box.className = 'answers' + (mode === 'all' ? ' four' : ''); box.replaceChildren();
+  const tones = mode === 'duo' ? [2, 4] : [1, 2, 3, 4];
+  for (const t of tones) {
+    const b = el('button', 'ans', `<svg class="c${t}"><use href="#contour-${t}"/></svg><span><b>${mode === 'duo' ? (t === 2 ? 'Sale' : 'Scende') : t + '°'}</b></span><span class="lbl">${mode === 'duo' ? (t === 2 ? '2° tono' : '4° tono') : SHORT[t]}</span>`);
+    b.type = 'button'; b.dataset.tone = t; b.addEventListener('click', () => choose(t));
+    box.append(b);
+  }
+  $('keys').innerHTML = mode === 'duo'
+    ? '<kbd>Spazio</kbd> riascolta · <kbd>←</kbd> sale (2°) · <kbd>→</kbd> scende (4°) · <kbd>Invio</kbd> avanti'
+    : '<kbd>Spazio</kbd> riascolta · <kbd>1</kbd>–<kbd>4</kbd> il tono · <kbd>Invio</kbd> avanti';
+}
+let started = false;
+function ask() {
+  answered = false;
+  answerButtons();
+  $('result').hidden = true;
+  drawPads();
+  $('listen-lbl').textContent = started ? 'Riascolta' : 'Ascolta';
+  if (started) play(round[qi].id);
+}
+async function choose(t) {
+  if (answered || !started) { if (!started) listen(); return; }
+  answered = true;
+  const q = round[qi], ok = t === q.tone;
+  results[qi] = ok; if (ok) right++;
+  for (const b of $('answers').children) {
+    const bt = Number(b.dataset.tone);
+    if (bt === q.tone) b.classList.add('right'); else if (bt === t) b.classList.add('wrong');
+  }
+  blip(ok);
+  $('verdict').className = 'verdict ' + (ok ? 'ok' : 'no');
+  $('verdict').textContent = ok ? pick(['Giusto!', 'Bravissima/o!', 'Esatto!', 'Perfetto!']) : `No: era il ${NAMES[q.tone]}`;
+  $('syll').innerHTML = `${q.zh}<span>${q.py}</span>`;
+  $('mean').textContent = q.it;
+  const cmp = $('compare'); cmp.replaceChildren();
+  // Hear the difference: the same syllable with the tone they chose and the right one (2 and 4 in the duo mode).
+  const pairTones = mode === 'duo' ? [2, 4] : ok ? [] : [t, q.tone].sort();
+  if (pairTones.length) {
+    const b = el('button', 'secondary', `Senti la differenza: ${q.set[pairTones[0] - 1][2]} ↔ ${q.set[pairTones[1] - 1][2]}`);
+    b.type = 'button'; b.addEventListener('click', () => playPair(q.set, pairTones));
+    cmp.append(b);
+  }
+  $('result').hidden = false;
+  drawPads();
+  if (ok) { const n = $('nerino'); n.classList.remove('hop'); void n.offsetWidth; n.classList.add('hop'); }
+  else { await wait(500); playPair(q.set, pairTones.length ? pairTones : [q.tone]); }
+  $('next').focus({ preventScroll: true });
+}
+async function playPair(set, tones) {
+  for (const t of tones) { await play(set[t - 1][0]); await wait(350); }
+}
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function next() {
+  if (!answered) return;
+  qi++;
+  if (qi < ROUND) return ask();
+  finish();
+}
+function finish() {
+  $('card').hidden = true; $('end').hidden = false; drawPads();
+  const stars = right >= 10 ? 3 : right >= 8 ? 2 : right >= 6 ? 1 : 0;
+  $('stars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+  $('end-title').textContent = right === 10 ? 'Nerino è arrivato al fiore di loto!' : `${right} su ${ROUND}`;
+  const key = 'nerino-toni-best-' + mode;
+  let best = 0; try { best = Number(localStorage.getItem(key)) || 0; if (right > best) localStorage.setItem(key, String(right)); } catch {}
+  const wrong = round.filter((_, i) => !results[i]).map((q) => `${q.zh} ${q.py}`);
+  $('end-text').textContent = (right > best && best ? `Nuovo record! (prima: ${best}) ` : best ? `Il tuo record: ${Math.max(best, right)}. ` : '')
+    + (wrong.length ? `Da riascoltare: ${wrong.join(' · ')}` : 'Tutte giuste: prova la modalità «Tutti e 4»!');
+  $('again').focus({ preventScroll: true });
+}
+async function listen() {
+  if (mode === 'study') return;
+  started = true; $('listen-lbl').textContent = 'Riascolta';
+  await play(round[qi].id);
+}
+
+// ---- Study grid -------------------------------------------------------------------------------
+function buildGrid() {
+  const g = $('grid'); g.replaceChildren(el('span', 'h', ''));
+  for (let t = 1; t <= 4; t++) g.append(el('span', 'h c' + t, `<svg style="width:30px;height:20px"><use href="#contour-${t}"/></svg><br>${t}°`));
+  for (const set of SETS) {
+    const pb = el('button', 'pairbtn', '2 ↔ 4'); pb.type = 'button'; pb.setAttribute('aria-label', `Ascolta ${set[1][2]} e ${set[3][2]}`);
+    pb.addEventListener('click', () => playPair(set, [2, 4]));
+    g.append(pb);
+    for (const [id, zh, py, it] of set) {
+      const b = el('button', '', `<b>${zh}</b><small>${py}</small>`); b.type = 'button'; b.title = it;
+      b.addEventListener('click', async () => { b.classList.add('on'); await play(id); b.classList.remove('on'); });
+      g.append(b);
+    }
+  }
+}
+
+// ---- Wiring -----------------------------------------------------------------------------------
+function setMode(m) {
+  mode = m;
+  for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-pressed', String(b.dataset.mode === m));
+  $('study').hidden = m !== 'study'; $('game').hidden = m === 'study';
+  $('tip').hidden = m === 'all';
+  if (m !== 'study') { newRound(); }
+}
+document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+$('listen').addEventListener('click', listen);
+$('next').addEventListener('click', next);
+$('again').addEventListener('click', () => { newRound(); listen(); });
+document.addEventListener('keydown', (e) => {
+  if (mode === 'study' || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === ' ') { e.preventDefault(); if (!$('end').hidden) return; listen(); return; }
+  if (e.key === 'Enter') { if (!$('end').hidden) { e.preventDefault(); newRound(); listen(); } else if (answered) { e.preventDefault(); next(); } return; }
+  if (mode === 'duo' && e.key === 'ArrowLeft') return choose(2);
+  if (mode === 'duo' && e.key === 'ArrowRight') return choose(4);
+  if (mode === 'all' && /^[1-4]$/.test(e.key)) return choose(Number(e.key));
+});
+window.addEventListener('resize', drawPads);
+buildGrid();
+setMode('duo');
+</script>
+</body>
+</html>
