@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>La gatta Mimì · Traduzione 1</title>
+<title>Un invito · Traduzione 1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Atkinson+Hyperlegible:wght@400;700&family=Ma+Shan+Zheng&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Noto+Serif+SC:wght@700&display=swap">
@@ -47,21 +47,21 @@
 
   <header>
     <p class="eyebrow">Traduzione n. 1 · Lezioni 1–9</p>
-    <h1>咪咪去医院<small>La gatta Mimì va in ospedale</small></h1>
+    <h1>你想来我家吗？<small>Un messaggio WhatsApp a una nuova collega cinese</small></h1>
   </header>
 
   <section>
     <h2>Cosa fare</h2>
     <ol class="steps">
-      <li>Traduci il racconto in cinese, con le parole che conosci.</li>
+      <li>Traduci il messaggio in cinese, con le parole che conosci.</li>
       <li>Le parole <strong style="color:var(--seal)">in rosso</strong> sono nuove: cercale sul dizionario (per esempio Pleco).</li>
       <li>Scrivi il tuo nome, poi invia la traduzione all'insegnante.</li>
     </ol>
   </section>
 
-  <section class="story" aria-label="Il racconto da tradurre">
-    <p>Mi chiamo Anna, ho trentaquattro anni e sono medico. Lavoro in un ospedale di <mark>Bologna</mark>. Ho una gatta piccola: si chiama Mimì. <mark>Ogni giorno</mark> Mimì va in ospedale <mark>con</mark> me. Non lavora: <mark>dorme</mark> sotto la mia sedia. Ma mercoledì Mimì non c'è! Dov'è? Non è sotto la sedia, non è sotto il <mark>tavolo</mark>. Un medico dice: «Anna, la tua gatta è al <mark>bar</mark>!» Al bar c'è un papà con suo figlio. Il papà beve un tè… e anche Mimì beve il suo tè! Il figlio dice: «Papà, che gatta è? È una gatta medico?»</p>
-    <p class="look">Parole da cercare: Bologna · ogni giorno · con · dormire · tavolo · bar</p>
+  <section class="story" aria-label="Il messaggio da tradurre">
+    <p>Ciao Li Yue! Sono Giulia, la tua <mark>nuova</mark> <mark>collega</mark>. Ho ventotto anni e lavoro nel tuo <mark>ufficio</mark>. Sabato 5 dicembre è il mio compleanno: vuoi <mark>venire</mark> a casa mia? Mia mamma cucina molto bene: fa tanti piatti italiani. Tu sai cucinare piatti cinesi? <mark>Abito</mark> in <mark>via</mark> Roma, numero 10. Hai un cane? Puoi <mark>portarlo</mark>! Anch'io ho un cane: si chiama Bobo ed è molto piccolo. Ah, il tuo italiano è molto buono! A sabato!</p>
+    <p class="look">Parole da cercare: nuovo · collega · ufficio · venire · abitare · via · portare</p>
   </section>
 
   <section>
@@ -71,7 +71,7 @@
 
   <section>
     <label for="text">La tua traduzione in cinese</label>
-    <textarea id="text" lang="zh-CN" placeholder="我叫安娜……" spellcheck="false"></textarea>
+    <textarea id="text" lang="zh-CN" placeholder="李月，你好！……" spellcheck="false"></textarea>
     <div class="meta"><span id="count">0 caratteri cinesi</span><span id="saved"></span></div>
   </section>
 
@@ -83,11 +83,11 @@
 
   <details>
     <summary>Come scrivo in cinese?</summary>
-    <p>Sul telefono aggiungi la tastiera <strong>Cinese semplificato – Pinyin</strong> (Impostazioni → Tastiera). Scrivi il pinyin senza toni, per esempio <em>maomi</em>, e scegli 猫咪 nella lista.</p>
+    <p>Sul telefono aggiungi la tastiera <strong>Cinese semplificato – Pinyin</strong> (Impostazioni → Tastiera). Scrivi il pinyin senza toni, per esempio <em>shengri</em>, e scegli 生日 nella lista.</p>
   </details>
 </main>
 <script>
-  const KEY = 'nerino-traduzione1';
+  const KEY = 'nerino-traduzione1-invito';
   const $ = (id) => document.getElementById(id);
   const nameEl = $('name'), textEl = $('text');
 
@@ -100,7 +100,7 @@
 
   function message() {
     const name = nameEl.value.trim() || '(senza nome)';
-    return `Traduzione 1 · La gatta Mimì\nNome: ${name}\n\n${textEl.value.trim()}`;
+    return `Traduzione 1 · Un invito\nNome: ${name}\n\n${textEl.value.trim()}`;
   }
   function refresh() {
     const n = (textEl.value.match(/[一-鿿]/g) || []).length;
