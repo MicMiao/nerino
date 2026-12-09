@@ -116,6 +116,15 @@
   .progress { height: 10px; background: var(--paper-deep); border-radius: 999px; overflow: hidden; }
   .progress i { display: block; height: 100%; background: var(--jade); width: 0; transition: width .3s; }
   .note { font-size: 0.85rem; color: var(--ink-soft); text-align: center; margin: 0; }
+  .navbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; width: 100%; }
+  .navbar .pos { font-size: 0.85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .navbar button { min-height: 46px; }
+  .rvw { display: grid; justify-items: center; gap: 8px; width: 100%; }
+  .rvw.small { justify-items: start; }
+  .reveal { background: transparent; color: var(--jade); border: 2px dashed var(--jade); border-radius: 999px; min-height: 38px; padding: 2px 14px; font-size: 0.9rem; }
+  .rvw.small .reveal { min-height: 28px; padding: 0 10px; font-size: 0.8rem; border-width: 1.5px; }
+  .rv { display: grid; gap: 8px; justify-items: inherit; width: 100%; }
+  .passport .go { justify-self: end; background: #f6d77a; color: #24433a; }
   @media (prefers-reduced-motion: reduce) { .stamp-in, .target.no { animation: none; } }
 </style>
 </head>
@@ -189,6 +198,7 @@ tabs.forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
 let stamps = store.get('nerino-viaggio-stamps', []);
 function renderPassport(justStamped) {
   const n = stamps.length;
+  const nextI = STOPS.findIndex((x) => !stamps.includes(x.id));
   $('trip').innerHTML = `
     <div class="passport">
       <header>
@@ -206,18 +216,51 @@ function renderPassport(justStamped) {
           </button>`).join('')}
       </div>
       <p class="pcount">${n === STOPS.length ? '🎉 Passaporto completo! Ora prova il Ripasso.' : `Timbri: ${n} di ${STOPS.length}`}</p>
+      <button type="button" class="go" id="fwd">${nextI >= 0 ? `Tappa ${nextI + 1}: ${STOPS[nextI].emoji} ${esc(STOPS[nextI].name)}` : 'Ripasso'} →</button>
     </div>`;
+  $('fwd').addEventListener('click', () => (nextI >= 0 ? startStop(nextI) : showTab('quiz')));
   $('trip').querySelectorAll('.stop').forEach((b) => b.addEventListener('click', () => startStop(+b.dataset.stop)));
 }
 
-/* ---------- A stop: words → situations → order ---------- */
+/* ---------- A stop: every screen in one list; ← → move freely ---------- */
 let run = null;
-function startStop(i) {
+function startStop(i, atEnd = false) {
   const s = STOPS[i];
-  run = { s, i, step: 0, w: 0, queue: shuffle(s.sentences), first: true,
-    order: shuffle(s.sentences.filter((x) => x.tiles && x.tiles.length >= 3)).slice(0, 2), o: 0 };
-  renderWords();
+  const order = shuffle(s.sentences.filter((x) => x.tiles && x.tiles.length >= 3)).slice(0, 2);
+  const list = [
+    ...s.words.map((w, k) => ({ t: 'w', w, k })),
+    ...shuffle(s.sentences).map((q) => ({ t: 's', q })),
+    ...order.map((q, k) => ({ t: 'o', q, k, n: order.length })),
+    { t: 'done' },
+  ];
+  run = { s, i, list, pos: atEnd ? list.length - 1 : 0 };
+  show();
   $('trip').scrollIntoView({ block: 'start' });
+}
+function go(d) {
+  player.pause();
+  const p = run.pos + d;
+  if (p < 0) { if (run.i > 0) startStop(run.i - 1, true); else { const st = run.stamped; run = null; renderPassport(st); } return; }
+  if (p >= run.list.length) { if (run.i < STOPS.length - 1) startStop(run.i + 1); else showTab('quiz'); return; }
+  run.pos = p;
+  show();
+}
+function show() {
+  const sc = run.list[run.pos];
+  ({ w: renderWord, s: renderScene, o: renderOrder, done: finishStop })[sc.t](sc);
+}
+/* The ← / → bar at the bottom of every screen. → turns solid once there is nothing left to do on the screen. */
+function navBar(pos, n) {
+  return `<div class="navbar">
+    <button type="button" class="slow" id="back">← Indietro</button>
+    <span class="pos">${pos + 1} / ${n}</span>
+    <button type="button" class="slow" id="fwd">Avanti →</button></div>`;
+}
+function ready(label) {
+  const f = $('fwd');
+  f.classList.remove('slow');
+  if (label) f.textContent = `${label} →`;
+  f.focus({ preventScroll: true });
 }
 function head(step) {
   const s = run.s;
@@ -227,120 +270,103 @@ function head(step) {
       <button type="button" class="slow" id="exit">Esci</button></div>
     <div class="steps">${names.map((n, k) => `<span class="${k === step ? 'on' : k < step ? 'done' : ''}">${n}</span>`).join('')}</div>`;
 }
-function wireExit() { $('exit').addEventListener('click', () => { player.pause(); run = null; renderPassport(); }); }
+function card(step, body) {
+  $('trip').innerHTML = `<div class="card">${head(step)}${body}${navBar(run.pos, run.list.length)}</div>`;
+  $('back').addEventListener('click', () => go(-1));
+  $('fwd').addEventListener('click', () => go(1));
+  $('exit').addEventListener('click', () => { player.pause(); const st = run.stamped; run = null; renderPassport(st); });
+}
 
-function renderWords() {
-  const s = run.s, w = s.words[run.w];
-  $('trip').innerHTML = `<div class="card">${head(0)}
-    ${run.w === 0 ? `<p class="story">${esc(s.intro)}</p>
+function renderWord(sc) {
+  const s = run.s, w = sc.w;
+  card(0, `
+    ${sc.k === 0 ? `<p class="story">${esc(s.intro)}</p>
       <div class="known">Parole che conosci già e che userai qui: ${s.known.map((k) => `<b>${esc(k)}</b>`).join('')}</div>` : ''}
     <div class="card center word" style="background:var(--paper)">
       <div class="big zh">${w.zh}</div>
       <div class="py">${w.py}</div>
-      <div class="it">${esc(w.it)}</div>
       <div class="row">${soundButtons(w.id)}</div>
-      <div class="hook"><b>💡 Trucco:</b> ${esc(w.hook)}</div>
+      ${reveal(`<div class="it">${esc(w.it)}</div><div class="hook"><b>💡 Trucco:</b> ${esc(w.hook)}</div>`, 'Traduzione e trucco')}
     </div>
-    <div class="dots">${s.words.map((_, k) => `<i class="${k === run.w ? 'on' : ''}"></i>`).join('')}</div>
-    <div class="row">
-      ${run.w > 0 ? '<button type="button" class="slow" id="prev">← Indietro</button>' : ''}
-      <button type="button" id="next">${run.w < s.words.length - 1 ? 'Parola successiva →' : 'Alle situazioni →'}</button>
-    </div></div>`;
-  wireExit();
+    <div class="dots">${s.words.map((_, k) => `<i class="${k === sc.k ? 'on' : ''}"></i>`).join('')}</div>`);
+  ready();
   play(w.id);
-  if ($('prev')) $('prev').addEventListener('click', () => { run.w--; renderWords(); });
-  $('next').addEventListener('click', () => {
-    if (run.w < s.words.length - 1) { run.w++; renderWords(); } else { run.step = 1; renderScene(); }
-  });
 }
 
-function renderScene() {
-  const q = run.queue[0];
-  const total = run.s.sentences.length, left = run.queue.length;
+function renderScene(sc) {
+  const q = sc.q;
   const opts = shuffle([{ ...q, right: true }, ...q.wrong]);
-  $('trip').innerHTML = `<div class="card">${head(1)}
-    <div class="progress" aria-hidden="true"><i style="width:${Math.round(100 * (total - left) / total)}%"></i></div>
+  card(1, `
+    ${sc.retry ? '<p class="note" style="text-align:left;margin:0">🔁 Ci riproviamo: questa era sbagliata.</p>' : ''}
     <p class="scene">${esc(q.scene)}</p>
     <p style="margin:0;font-weight:700">Che cosa dici?</p>
     <div class="opts">${opts.map((o, k) => `<button type="button" class="opt" data-k="${k}">
         <span class="zh">${esc(o.zh)}</span><span class="py">${esc(o.py)}</span><span class="it" hidden>${esc(o.it)}</span></button>`).join('')}</div>
-    <div id="fb" class="center" style="display:grid;gap:8px" hidden></div>
-  </div>`;
-  wireExit();
+    <div id="fb" class="center" style="display:grid;gap:8px" hidden></div>`);
   const btns = [...$('trip').querySelectorAll('.opt')];
   btns.forEach((b) => b.addEventListener('click', () => {
     const o = opts[+b.dataset.k];
-    btns.forEach((x, k) => { x.disabled = true; x.querySelector('.it').hidden = false; if (opts[k].right) x.classList.add('right'); });
+    btns.forEach((x, k) => { x.disabled = true; if (opts[k].right) x.classList.add('right'); });
     if (!o.right) b.classList.add('wrong');
     play(q.id);
-    run.queue.shift();
-    if (!o.right) run.queue.push(q); // missed: it comes back at the end
+    if (!o.right) { // missed: it comes back once, after the other situations
+      const later = run.list.slice(run.pos + 1).some((x) => x.t === 's' && x.q === q);
+      if (!later) run.list.splice(run.list.findIndex((x) => x.t === 'o' || x.t === 'done'), 0, { t: 's', q, retry: true });
+    }
     const fb = $('fb');
     fb.hidden = false;
     fb.innerHTML = `<p class="verdict ${o.right ? 'ok' : 'no'}">${o.right ? 'Giusto! 👏' : 'Quasi! Te la ripropongo più avanti.'}</p>
       <div class="zh" style="font-size:1.6rem">${esc(q.zh)}</div>
       <div class="py">${esc(q.py)}</div>
-      <div class="it" style="font-style:italic">${esc(q.it)}</div>
-      ${q.extra ? `<div class="extra">✚ ${esc(q.extra)}</div>` : ''}
       <span class="tag">📘 ${esc(q.tag)}</span>
       <div class="row">${soundButtons(q.id)}</div>
-      <button type="button" id="next">Avanti →</button>`;
-    $('next').addEventListener('click', () => {
-      if (run.queue.length) renderScene();
-      else { run.step = 2; run.order.length ? renderOrder() : finishStop(); }
-    });
-    $('next').focus({ preventScroll: true });
+      ${reveal(`<div class="it" style="font-style:italic">${esc(q.it)}</div>${q.extra ? `<div class="extra">✚ ${esc(q.extra)}</div>` : ''}`, 'Traduzioni', 'opts')}`;
+    ready();
   }));
 }
 
-function renderOrder() {
-  const q = run.order[run.o];
-  run.placed = [];
-  run.tries = 0;
+function renderOrder(sc) {
+  const q = sc.q;
+  const st = { placed: [], tries: 0 };
   let pool = shuffle(q.tiles.map((t, k) => ({ t, k })));
   if (pool.every((x, j) => x.k === j)) pool = pool.slice(1).concat(pool[0]); // never start already solved
-  run.pool = pool;
+  st.pool = pool;
   const pyOf = (t) => tilePinyin(q, t);
-  $('trip').innerHTML = `<div class="card center">${head(2)}
-    <p style="margin:0">Ascolta e metti le parole in ordine (${run.o + 1} di ${run.order.length}).</p>
-    <div class="it" style="font-size:1.15rem;font-style:italic">«${esc(q.it)}»</div>
+  card(2, `<div class="center" style="display:grid;gap:14px">
+    <p style="margin:0">Ascolta e metti le parole in ordine (${sc.k + 1} di ${sc.n}).</p>
     <div class="row">${soundButtons(q.id)}</div>
+    ${reveal(`<div class="it" style="font-size:1.15rem;font-style:italic">«${esc(q.it)}»</div>`, 'Traduzione')}
     <div class="target" id="target"></div>
     <div class="pool" id="pool"></div>
-    <div id="fb" class="center" style="display:grid;gap:8px" hidden></div>
-  </div>`;
-  wireExit();
+    <div id="fb" class="center" style="display:grid;gap:8px" hidden></div></div>`);
   play(q.id);
+  const tileHtml = (x, j) => `<button type="button" class="tile" data-j="${j}"><span class="zh">${esc(x.t)}</span><small>${esc(pyOf(x.t))}</small></button>`;
   const draw = () => {
-    $('target').innerHTML = run.placed.map((x, j) => `<button type="button" class="tile" data-j="${j}"><span class="zh">${esc(x.t)}</span><small>${esc(pyOf(x.t))}</small></button>`).join('');
-    $('pool').innerHTML = run.pool.map((x, j) => `<button type="button" class="tile" data-j="${j}"><span class="zh">${esc(x.t)}</span><small>${esc(pyOf(x.t))}</small></button>`).join('');
-    $('target').querySelectorAll('.tile').forEach((b) => b.addEventListener('click', () => { run.pool.push(run.placed.splice(+b.dataset.j, 1)[0]); draw(); }));
-    $('pool').querySelectorAll('.tile').forEach((b) => b.addEventListener('click', () => { run.placed.push(run.pool.splice(+b.dataset.j, 1)[0]); draw(); check(); }));
+    $('target').innerHTML = st.placed.map(tileHtml).join('');
+    $('pool').innerHTML = st.pool.map(tileHtml).join('');
+    $('target').querySelectorAll('.tile').forEach((b) => b.addEventListener('click', () => { st.pool.push(st.placed.splice(+b.dataset.j, 1)[0]); draw(); }));
+    $('pool').querySelectorAll('.tile').forEach((b) => b.addEventListener('click', () => { st.placed.push(st.pool.splice(+b.dataset.j, 1)[0]); draw(); check(); }));
   };
   const check = () => {
-    if (run.pool.length) return;
-    const ok = run.placed.map((x) => x.t).join('') === q.tiles.join('');
+    if (st.pool.length) return;
     const t = $('target');
-    if (ok) {
+    if (st.placed.map((x) => x.t).join('') === q.tiles.join('')) {
       t.classList.add('ok');
       t.querySelectorAll('.tile').forEach((b) => { b.disabled = true; });
       play(q.id);
-      const fb = $('fb');
-      fb.hidden = false;
-      fb.innerHTML = `<p class="verdict ok">Perfetto! 👏</p><span class="tag">📘 ${esc(q.tag)}</span>
-        <button type="button" id="next">${run.o < run.order.length - 1 ? 'Prossima frase →' : 'Timbra il passaporto! →'}</button>`;
-      $('next').addEventListener('click', () => { if (run.o < run.order.length - 1) { run.o++; renderOrder(); } else finishStop(); });
-      $('next').focus({ preventScroll: true });
+      $('fb').hidden = false;
+      $('fb').innerHTML = `<p class="verdict ok">Perfetto! 👏</p><span class="tag">📘 ${esc(q.tag)}</span>`;
+      ready(sc.k < sc.n - 1 ? 'Prossima frase' : 'Timbra il passaporto!');
     } else {
-      run.tries++;
+      st.tries++;
       t.classList.remove('no'); void t.offsetWidth; t.classList.add('no');
       setTimeout(() => {
-        if (run.tries >= 2) { // show the right order, then let them place it again
+        if (st.tries >= 2) { // show the right order, then let them place it again
           $('fb').hidden = false;
           $('fb').innerHTML = `<p class="verdict no">Ecco l’ordine giusto:</p><div class="zh" style="font-size:1.5rem">${q.tiles.join(' ')}</div><div class="py">${esc(q.py)}</div>`;
           play(q.id);
         }
-        run.pool = shuffle(run.pool.concat(run.placed)); run.placed = []; draw();
+        st.pool = shuffle(st.pool.concat(st.placed)); st.placed = []; draw();
       }, 450);
     }
   };
@@ -374,38 +400,36 @@ function splitSyllables(py) {
 
 function finishStop() {
   const s = run.s;
-  const fresh = !stamps.includes(s.id);
-  if (fresh) { stamps.push(s.id); store.set('nerino-viaggio-stamps', stamps); }
-  const nextI = STOPS.findIndex((x) => !stamps.includes(x.id));
-  $('trip').innerHTML = `<div class="card center">
+  if (!stamps.includes(s.id)) { stamps.push(s.id); store.set('nerino-viaggio-stamps', stamps); run.stamped = s.id; }
+  const next = STOPS[run.i + 1];
+  card(3, `<div class="center" style="display:grid;gap:14px;justify-items:center">
     <div class="seal done-seal stamp-in">${s.seal}</div>
     <h2 style="margin:0">Tappa ${run.i + 1} completata!</h2>
     <p style="margin:0">${s.emoji} ${esc(s.name)}: ecco le tue frasi. Ripetile ad alta voce.</p>
-    <div style="width:100%;text-align:left">${s.sentences.map(phraseRow).join('')}</div>
-    <div class="row">
-      <button type="button" class="slow" id="pass">Passaporto</button>
-      ${nextI >= 0 ? `<button type="button" id="go">Prossima tappa: ${STOPS[nextI].emoji} ${esc(STOPS[nextI].name)} →</button>` : '<button type="button" id="rip">Vai al Ripasso →</button>'}
-    </div></div>`;
-  $('pass').addEventListener('click', () => { run = null; renderPassport(fresh ? s.id : null); });
-  if ($('go')) $('go').addEventListener('click', () => startStop(nextI));
-  if ($('rip')) $('rip').addEventListener('click', () => showTab('quiz'));
-  $('trip').scrollIntoView({ block: 'start' });
+    <div style="width:100%;text-align:left">${s.sentences.map(phraseRow).join('')}</div></div>`);
+  ready(next ? `${next.emoji} ${next.name}` : 'Ripasso');
 }
 function phraseRow(q) {
   return `<div class="phrase">
     <div class="btns"><button type="button" class="icon" data-play="${q.id}" aria-label="Ascolta">${SPK}</button><button type="button" class="icon slow" data-play="${q.id}" data-slow="1" aria-label="Ascolta lento">🐢</button></div>
-    <span class="zh">${esc(q.zh)}</span><span class="py">${esc(q.py)}</span><span class="it">${esc(q.it)}</span></div>`;
+    <span class="zh">${esc(q.zh)}</span><span class="py">${esc(q.py)}</span>${reveal(`<span class="it">${esc(q.it)}</span>`, 'Traduzione', '', true)}</div>`;
 }
 
 /* ---------- Phrasebook ---------- */
 function renderBook() {
   $('book').innerHTML = `<div class="card book">
     <p style="margin:0">Tutte le parole e le frasi del viaggio. Tienilo sul cellulare: in Cina può servire davvero!</p>
+    <button type="button" class="slow" id="allit" style="justify-self:start">👁 Mostra tutte le traduzioni</button>
     ${STOPS.map((s) => `
       <h3><span aria-hidden="true">${s.emoji}</span> ${esc(s.name)}</h3>
-      <div class="wordrow">${s.words.map((w) => `<button type="button" data-play="${w.id}"><span class="zh">${w.zh}</span><small>${w.py} · ${esc(w.it)}</small></button>`).join('')}</div>
+      <div class="wordrow">${s.words.map((w) => `<button type="button" data-play="${w.id}"><span class="zh">${w.zh}</span><small>${w.py}<span class="wit" hidden> · ${esc(w.it)}</span></small></button>`).join('')}</div>
       <div>${s.sentences.map(phraseRow).join('')}</div>`).join('')}
   </div>`;
+  $('allit').addEventListener('click', () => {
+    $('book').querySelectorAll('[data-reveal]').forEach((r) => r.click());
+    $('book').querySelectorAll('.wit').forEach((x) => { x.hidden = false; });
+    $('allit').hidden = true;
+  });
 }
 
 /* ---------- Review: hear it, pick the meaning ---------- */
@@ -422,44 +446,47 @@ function renderQuizStart() {
   $('qstart').addEventListener('click', startQuiz);
 }
 function startQuiz() {
-  const picked = shuffle(ALL).slice(0, 10);
-  quiz = { queue: picked, n: 0, firstRight: 0, seen: new Set(), total: picked.length };
+  quiz = { list: shuffle(ALL).slice(0, 10), pos: 0, first: new Map() };
   renderQuizQ();
 }
+function qgo(d) {
+  player.pause();
+  const p = quiz.pos + d;
+  if (p < 0) { quiz = null; renderQuizStart(); return; }
+  quiz.pos = p;
+  if (p >= quiz.list.length) endQuiz(); else renderQuizQ();
+}
 function renderQuizQ() {
-  const q = quiz.queue[0];
+  const q = quiz.list[quiz.pos];
   const same = ALL.filter((x) => x.kind === q.kind && x.id !== q.id && x.it !== q.it);
   const opts = shuffle([q, ...shuffle(same).slice(0, 3)]);
-  const doneN = quiz.total - quiz.queue.filter((x, i, a) => a.indexOf(x) === i).length;
   $('quiz').innerHTML = `<div class="card center">
-    <div class="progress" style="width:100%" aria-hidden="true"><i style="width:${Math.round(100 * doneN / quiz.total)}%"></i></div>
     <div class="row">${soundButtons(q.id)}</div>
     <div id="reveal" hidden></div>
     <div class="opts" style="width:100%">${opts.map((o, k) => `<button type="button" class="opt" data-k="${k}"><span>${esc(o.it)}</span></button>`).join('')}</div>
     <div id="fb" class="center" style="display:grid;gap:8px" hidden></div>
     <p class="note">Non leggi niente prima di rispondere: solo l’orecchio! 👂</p>
+    ${navBar(quiz.pos, quiz.list.length)}
   </div>`;
+  $('back').addEventListener('click', () => qgo(-1));
+  $('fwd').addEventListener('click', () => qgo(1));
   play(q.id);
   const btns = [...$('quiz').querySelectorAll('.opt')];
   btns.forEach((b) => b.addEventListener('click', () => {
-    const o = opts[+b.dataset.k];
-    const right = o.id === q.id;
+    const right = opts[+b.dataset.k].id === q.id;
     btns.forEach((x, k) => { x.disabled = true; if (opts[k].id === q.id) x.classList.add('right'); });
     if (!right) b.classList.add('wrong');
-    if (right && !quiz.seen.has(q.id)) quiz.firstRight++;
-    quiz.seen.add(q.id);
-    quiz.queue.shift();
-    if (!right) quiz.queue.push(q);
+    if (!quiz.first.has(q.id)) quiz.first.set(q.id, right);
+    if (!right && !quiz.list.slice(quiz.pos + 1).includes(q)) quiz.list.push(q); // comes back at the end
     $('reveal').hidden = false;
     $('reveal').innerHTML = `<div class="zh" style="font-size:1.8rem">${esc(q.zh)}</div><div class="py">${esc(q.py)}</div>`;
     $('fb').hidden = false;
-    $('fb').innerHTML = `<p class="verdict ${right ? 'ok' : 'no'}">${right ? 'Giusto! 👏' : 'No, torna alla fine.'}</p><button type="button" id="next">Avanti →</button>`;
-    $('next').addEventListener('click', () => (quiz.queue.length ? renderQuizQ() : endQuiz()));
-    $('next').focus({ preventScroll: true });
+    $('fb').innerHTML = `<p class="verdict ${right ? 'ok' : 'no'}">${right ? 'Giusto! 👏' : 'No, torna alla fine.'}</p>`;
+    ready();
   }));
 }
 function endQuiz() {
-  const r = quiz.firstRight;
+  const r = [...quiz.first.values()].filter(Boolean).length;
   const best = store.get('nerino-viaggio-best', 0);
   if (r > best) store.set('nerino-viaggio-best', r);
   const st = r >= 9 ? 3 : r >= 6 ? 2 : 1;
@@ -467,19 +494,32 @@ function endQuiz() {
     <h2 style="margin:0">${r} su 10 al primo colpo</h2>
     <div class="stars">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</div>
     <p style="margin:0">${r >= 9 ? 'Sei pronto per Pechino! 🐸' : r >= 6 ? 'Bene! Ancora un giro e sei pronto.' : 'Riascolta il Frasario e riprova: si migliora in fretta.'}</p>
-    <div class="row"><button type="button" id="again">Ancora</button><button type="button" class="slow" id="tobook">Frasario</button></div>
+    <div class="row"><button type="button" class="slow" id="back">← Indietro</button><button type="button" id="again">Ancora</button><button type="button" class="slow" id="tobook">Frasario</button></div>
   </div>`;
+  $('back').addEventListener('click', () => qgo(-1));
   $('again').addEventListener('click', startQuiz);
   $('tobook').addEventListener('click', () => showTab('book'));
 }
 
-/* Keyboard: Enter = Avanti (on a computer) */
-document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Enter' || document.activeElement?.id === 'next') return;
-  const nx = [...document.querySelectorAll('#next')].find((b) => !b.closest('[hidden]'));
-  if (nx) { e.preventDefault(); nx.click(); }
+/* Italian is hidden until a tap. mode "opts" also uncovers the Italian under the answer options. */
+function reveal(inner, label, mode = '', small = false) {
+  return `<div class="rvw${small ? ' small' : ''}"><button type="button" class="reveal" data-reveal="${mode}">👁 ${label}</button><div class="rv" hidden>${inner}</div></div>`;
+}
+document.addEventListener('click', (e) => {
+  const r = e.target.closest('[data-reveal]');
+  if (!r) return;
+  r.hidden = true;
+  r.nextElementSibling.hidden = false;
+  if (r.dataset.reveal === 'opts') r.closest('.card').querySelectorAll('.opt .it').forEach((x) => { x.hidden = false; });
 });
 
+/* Keyboard (computer / projector): ← back, → forward, Enter = forward when the screen is done */
+document.addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const vis = (id) => [...document.querySelectorAll('#' + id)].find((b) => !b.closest('[hidden]'));
+  const b = e.key === 'ArrowLeft' ? vis('back') : e.key === 'ArrowRight' ? vis('fwd') : e.key === 'Enter' && document.activeElement?.id !== 'fwd' && vis('fwd') && !vis('fwd').classList.contains('slow') ? vis('fwd') : null;
+  if (b) { e.preventDefault(); b.click(); }
+});
 renderPassport();
 </script>
 </body>
