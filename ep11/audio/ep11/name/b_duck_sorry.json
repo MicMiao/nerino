@@ -1,0 +1,41 @@
+[
+  {
+    "language_code": "zh",
+    "language_probability": 1,
+    "text": "对不起小黑",
+    "words": [
+      {
+        "text": "对",
+        "start": 0.32,
+        "end": 0.48,
+        "type": "word"
+      },
+      {
+        "text": "不",
+        "start": 0.48,
+        "end": 0.64,
+        "type": "word"
+      },
+      {
+        "text": "起",
+        "start": 0.64,
+        "end": 1.36,
+        "type": "word"
+      },
+      {
+        "text": "小",
+        "start": 1.6,
+        "end": 2,
+        "type": "word"
+      },
+      {
+        "text": "黑",
+        "start": 2,
+        "end": 2.56,
+        "type": "word"
+      }
+    ],
+    "transcription_id": "b20cdfb310085ae59986",
+    "audio_duration_secs": 2.914
+  }
+]

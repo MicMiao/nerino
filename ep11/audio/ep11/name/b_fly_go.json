@@ -1,0 +1,71 @@
+[
+  {
+    "language_code": "zh",
+    "language_probability": 1,
+    "text": "小黑明天你能去北京吗",
+    "words": [
+      {
+        "text": "小",
+        "start": 0.88,
+        "end": 1.28,
+        "type": "word"
+      },
+      {
+        "text": "黑",
+        "start": 1.28,
+        "end": 1.84,
+        "type": "word"
+      },
+      {
+        "text": "明",
+        "start": 2.72,
+        "end": 2.96,
+        "type": "word"
+      },
+      {
+        "text": "天",
+        "start": 3.04,
+        "end": 3.36,
+        "type": "word"
+      },
+      {
+        "text": "你",
+        "start": 3.36,
+        "end": 3.68,
+        "type": "word"
+      },
+      {
+        "text": "能",
+        "start": 3.68,
+        "end": 3.84,
+        "type": "word"
+      },
+      {
+        "text": "去",
+        "start": 3.84,
+        "end": 4.08,
+        "type": "word"
+      },
+      {
+        "text": "北",
+        "start": 4.08,
+        "end": 4.48,
+        "type": "word"
+      },
+      {
+        "text": "京",
+        "start": 4.48,
+        "end": 4.8,
+        "type": "word"
+      },
+      {
+        "text": "吗",
+        "start": 4.8,
+        "end": 5.44,
+        "type": "word"
+      }
+    ],
+    "transcription_id": "ba36007e6586cbd09232",
+    "audio_duration_secs": 5.761
+  }
+]

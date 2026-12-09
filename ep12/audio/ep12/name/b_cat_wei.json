@@ -1,0 +1,59 @@
+[
+  {
+    "language_code": "zh",
+    "language_probability": 1,
+    "text": "喂小黑你没在睡觉",
+    "words": [
+      {
+        "text": "喂",
+        "start": 0.48,
+        "end": 0.96,
+        "type": "word"
+      },
+      {
+        "text": "小",
+        "start": 1.68,
+        "end": 1.92,
+        "type": "word"
+      },
+      {
+        "text": "黑",
+        "start": 1.92,
+        "end": 2.16,
+        "type": "word"
+      },
+      {
+        "text": "你",
+        "start": 3.44,
+        "end": 3.6,
+        "type": "word"
+      },
+      {
+        "text": "没",
+        "start": 3.6,
+        "end": 3.84,
+        "type": "word"
+      },
+      {
+        "text": "在",
+        "start": 3.84,
+        "end": 4,
+        "type": "word"
+      },
+      {
+        "text": "睡",
+        "start": 4,
+        "end": 4.24,
+        "type": "word"
+      },
+      {
+        "text": "觉",
+        "start": 4.24,
+        "end": 4.8,
+        "type": "word"
+      }
+    ],
+    "transcription_id": "bb13f3e39d2298f23425",
+    "audio_duration_secs": 5.16
+  }
+]

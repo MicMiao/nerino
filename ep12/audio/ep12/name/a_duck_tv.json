@@ -1,0 +1,47 @@
+[
+  {
+    "language_code": "zh",
+    "language_probability": 1,
+    "text": "小黑看电视吧",
+    "words": [
+      {
+        "text": "小",
+        "start": 0.32,
+        "end": 0.72,
+        "type": "word"
+      },
+      {
+        "text": "黑",
+        "start": 0.72,
+        "end": 1.28,
+        "type": "word"
+      },
+      {
+        "text": "看",
+        "start": 1.76,
+        "end": 2.08,
+        "type": "word"
+      },
+      {
+        "text": "电",
+        "start": 2.08,
+        "end": 2.24,
+        "type": "word"
+      },
+      {
+        "text": "视",
+        "start": 2.24,
+        "end": 2.64,
+        "type": "word"
+      },
+      {
+        "text": "吧",
+        "start": 2.64,
+        "end": 3.12,
+        "type": "word"
+      }
+    ],
+    "transcription_id": "646c904375a4596d61dd",
+    "audio_duration_secs": 3.619
+  }
+]

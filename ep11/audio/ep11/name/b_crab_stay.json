@@ -1,0 +1,59 @@
+[
+  {
+    "language_code": "zh",
+    "language_probability": 1,
+    "text": "小黑不去我们不去",
+    "words": [
+      {
+        "text": "小",
+        "start": 0.32,
+        "end": 0.88,
+        "type": "word"
+      },
+      {
+        "text": "黑",
+        "start": 0.88,
+        "end": 1.2,
+        "type": "word"
+      },
+      {
+        "text": "不",
+        "start": 1.2,
+        "end": 1.44,
+        "type": "word"
+      },
+      {
+        "text": "去",
+        "start": 1.44,
+        "end": 1.76,
+        "type": "word"
+      },
+      {
+        "text": "我",
+        "start": 1.84,
+        "end": 1.86,
+        "type": "word"
+      },
+      {
+        "text": "们",
+        "start": 2.08,
+        "end": 2.32,
+        "type": "word"
+      },
+      {
+        "text": "不",
+        "start": 2.32,
+        "end": 2.56,
+        "type": "word"
+      },
+      {
+        "text": "去",
+        "start": 2.56,
+        "end": 3.04,
+        "type": "word"
+      }
+    ],
+    "transcription_id": "0b83c0273d79f346de7f",
+    "audio_duration_secs": 3.619
+  }
+]

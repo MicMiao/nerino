@@ -1,0 +1,71 @@
+[
+  {
+    "language_code": "zh",
+    "language_probability": 1,
+    "text": "天气太冷了小黑想睡觉",
+    "words": [
+      {
+        "text": "天",
+        "start": 0.32,
+        "end": 0.8,
+        "type": "word"
+      },
+      {
+        "text": "气",
+        "start": 0.8,
+        "end": 1.04,
+        "type": "word"
+      },
+      {
+        "text": "太",
+        "start": 1.04,
+        "end": 1.44,
+        "type": "word"
+      },
+      {
+        "text": "冷",
+        "start": 1.44,
+        "end": 1.84,
+        "type": "word"
+      },
+      {
+        "text": "了",
+        "start": 1.84,
+        "end": 2.4,
+        "type": "word"
+      },
+      {
+        "text": "小",
+        "start": 2.72,
+        "end": 3.12,
+        "type": "word"
+      },
+      {
+        "text": "黑",
+        "start": 3.12,
+        "end": 3.44,
+        "type": "word"
+      },
+      {
+        "text": "想",
+        "start": 3.44,
+        "end": 3.68,
+        "type": "word"
+      },
+      {
+        "text": "睡",
+        "start": 3.68,
+        "end": 4,
+        "type": "word"
+      },
+      {
+        "text": "觉",
+        "start": 4,
+        "end": 4.56,
+        "type": "word"
+      }
+    ],
+    "transcription_id": "50489e5254d6feecbb70",
+    "audio_duration_secs": 4.899
+  }
+]

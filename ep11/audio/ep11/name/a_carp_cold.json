@@ -1,0 +1,53 @@
+[
+  {
+    "language_code": "zh",
+    "language_probability": 1,
+    "text": "小黑北京太冷了",
+    "words": [
+      {
+        "text": "小",
+        "start": 0.32,
+        "end": 0.8,
+        "type": "word"
+      },
+      {
+        "text": "黑",
+        "start": 0.8,
+        "end": 1.6,
+        "type": "word"
+      },
+      {
+        "text": "北",
+        "start": 1.92,
+        "end": 2.24,
+        "type": "word"
+      },
+      {
+        "text": "京",
+        "start": 2.24,
+        "end": 2.64,
+        "type": "word"
+      },
+      {
+        "text": "太",
+        "start": 2.64,
+        "end": 3.04,
+        "type": "word"
+      },
+      {
+        "text": "冷",
+        "start": 3.04,
+        "end": 3.36,
+        "type": "word"
+      },
+      {
+        "text": "了",
+        "start": 3.36,
+        "end": 4,
+        "type": "word"
+      }
+    ],
+    "transcription_id": "af0a245a01e9c9367164",
+    "audio_duration_secs": 4.429
+  }
+]

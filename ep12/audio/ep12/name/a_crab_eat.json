@@ -1,0 +1,47 @@
+[
+  {
+    "language_code": "zh",
+    "language_probability": 1,
+    "text": "小黑吃饺子吧",
+    "words": [
+      {
+        "text": "小",
+        "start": 0.32,
+        "end": 0.72,
+        "type": "word"
+      },
+      {
+        "text": "黑",
+        "start": 0.72,
+        "end": 1.52,
+        "type": "word"
+      },
+      {
+        "text": "吃",
+        "start": 1.84,
+        "end": 2.08,
+        "type": "word"
+      },
+      {
+        "text": "饺",
+        "start": 2.08,
+        "end": 2.4,
+        "type": "word"
+      },
+      {
+        "text": "子",
+        "start": 2.4,
+        "end": 2.56,
+        "type": "word"
+      },
+      {
+        "text": "吧",
+        "start": 2.56,
+        "end": 3.04,
+        "type": "word"
+      }
+    ],
+    "transcription_id": "98781a1585635d9cf1fd",
+    "audio_duration_secs": 3.41
+  }
+]

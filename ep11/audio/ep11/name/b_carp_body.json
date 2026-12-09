@@ -1,0 +1,59 @@
+[
+  {
+    "language_code": "zh",
+    "language_probability": 1,
+    "text": "小黑你身体怎么样",
+    "words": [
+      {
+        "text": "小",
+        "start": 0.32,
+        "end": 0.64,
+        "type": "word"
+      },
+      {
+        "text": "黑",
+        "start": 0.64,
+        "end": 1.36,
+        "type": "word"
+      },
+      {
+        "text": "你",
+        "start": 1.92,
+        "end": 2.08,
+        "type": "word"
+      },
+      {
+        "text": "身",
+        "start": 2.08,
+        "end": 2.4,
+        "type": "word"
+      },
+      {
+        "text": "体",
+        "start": 2.4,
+        "end": 2.64,
+        "type": "word"
+      },
+      {
+        "text": "怎",
+        "start": 2.64,
+        "end": 2.88,
+        "type": "word"
+      },
+      {
+        "text": "么",
+        "start": 2.88,
+        "end": 3.2,
+        "type": "word"
+      },
+      {
+        "text": "样",
+        "start": 3.2,
+        "end": 3.68,
+        "type": "word"
+      }
+    ],
+    "transcription_id": "3c7724d0df1139f735fa",
+    "audio_duration_secs": 3.985
+  }
+]

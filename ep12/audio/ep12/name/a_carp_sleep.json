@@ -1,0 +1,47 @@
+[
+  {
+    "language_code": "zh",
+    "language_probability": 1,
+    "text": "小黑在睡觉呢",
+    "words": [
+      {
+        "text": "小",
+        "start": 0.64,
+        "end": 1.04,
+        "type": "word"
+      },
+      {
+        "text": "黑",
+        "start": 1.04,
+        "end": 1.6,
+        "type": "word"
+      },
+      {
+        "text": "在",
+        "start": 1.6,
+        "end": 1.92,
+        "type": "word"
+      },
+      {
+        "text": "睡",
+        "start": 1.92,
+        "end": 2.24,
+        "type": "word"
+      },
+      {
+        "text": "觉",
+        "start": 2.24,
+        "end": 2.8,
+        "type": "word"
+      },
+      {
+        "text": "呢",
+        "start": 2.8,
+        "end": 3.2,
+        "type": "word"
+      }
+    ],
+    "transcription_id": "35ad5dc928a43a0ebcfb",
+    "audio_duration_secs": 3.645
+  }
+]

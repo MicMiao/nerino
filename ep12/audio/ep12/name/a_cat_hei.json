@@ -1,0 +1,29 @@
+[
+  {
+    "language_code": "zh",
+    "language_probability": 1,
+    "text": "小黑呢",
+    "words": [
+      {
+        "text": "小",
+        "start": 0.8,
+        "end": 1.2,
+        "type": "word"
+      },
+      {
+        "text": "黑",
+        "start": 1.2,
+        "end": 1.44,
+        "type": "word"
+      },
+      {
+        "text": "呢",
+        "start": 1.44,
+        "end": 2,
+        "type": "word"
+      }
+    ],
+    "transcription_id": "5aa7a3581f979fc8c56f",
+    "audio_duration_secs": 2.391
+  }
+]

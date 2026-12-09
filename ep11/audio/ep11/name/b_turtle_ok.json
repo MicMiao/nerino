@@ -1,0 +1,47 @@
+[
+  {
+    "language_code": "zh",
+    "language_probability": 1,
+    "text": "小黑身体很好",
+    "words": [
+      {
+        "text": "小",
+        "start": 0.32,
+        "end": 0.88,
+        "type": "word"
+      },
+      {
+        "text": "黑",
+        "start": 0.88,
+        "end": 1.12,
+        "type": "word"
+      },
+      {
+        "text": "身",
+        "start": 1.12,
+        "end": 1.52,
+        "type": "word"
+      },
+      {
+        "text": "体",
+        "start": 1.52,
+        "end": 1.76,
+        "type": "word"
+      },
+      {
+        "text": "很",
+        "start": 1.76,
+        "end": 2.16,
+        "type": "word"
+      },
+      {
+        "text": "好",
+        "start": 2.16,
+        "end": 2.56,
+        "type": "word"
+      }
+    ],
+    "transcription_id": "4521044941700b5fc008",
+    "audio_duration_secs": 3.018
+  }
+]

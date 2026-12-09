@@ -1,0 +1,59 @@
+[
+  {
+    "language_code": "zh",
+    "language_probability": 1,
+    "text": "我给小黑打电话吧",
+    "words": [
+      {
+        "text": "我",
+        "start": 0.32,
+        "end": 0.34,
+        "type": "word"
+      },
+      {
+        "text": "给",
+        "start": 0.56,
+        "end": 0.8,
+        "type": "word"
+      },
+      {
+        "text": "小",
+        "start": 0.8,
+        "end": 1.12,
+        "type": "word"
+      },
+      {
+        "text": "黑",
+        "start": 1.12,
+        "end": 1.44,
+        "type": "word"
+      },
+      {
+        "text": "打",
+        "start": 1.44,
+        "end": 1.68,
+        "type": "word"
+      },
+      {
+        "text": "电",
+        "start": 1.68,
+        "end": 2,
+        "type": "word"
+      },
+      {
+        "text": "话",
+        "start": 2,
+        "end": 2.4,
+        "type": "word"
+      },
+      {
+        "text": "吧",
+        "start": 2.4,
+        "end": 2.88,
+        "type": "word"
+      }
+    ],
+    "transcription_id": "036267ca3dc1fa0330fc",
+    "audio_duration_secs": 3.279
+  }
+]
