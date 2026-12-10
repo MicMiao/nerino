@@ -1,0 +1,77 @@
+[
+  {
+    "language_code": "zh",
+    "language_probability": 1,
+    "text": "小黑这是你的衣服我做的",
+    "words": [
+      {
+        "text": "小",
+        "start": 0.32,
+        "end": 0.72,
+        "type": "word"
+      },
+      {
+        "text": "黑",
+        "start": 0.72,
+        "end": 1.36,
+        "type": "word"
+      },
+      {
+        "text": "这",
+        "start": 2.08,
+        "end": 2.32,
+        "type": "word"
+      },
+      {
+        "text": "是",
+        "start": 2.32,
+        "end": 2.64,
+        "type": "word"
+      },
+      {
+        "text": "你",
+        "start": 2.64,
+        "end": 2.8,
+        "type": "word"
+      },
+      {
+        "text": "的",
+        "start": 2.8,
+        "end": 2.96,
+        "type": "word"
+      },
+      {
+        "text": "衣",
+        "start": 2.96,
+        "end": 3.36,
+        "type": "word"
+      },
+      {
+        "text": "服",
+        "start": 3.36,
+        "end": 4,
+        "type": "word"
+      },
+      {
+        "text": "我",
+        "start": 4.64,
+        "end": 4.68,
+        "type": "word"
+      },
+      {
+        "text": "做",
+        "start": 4.68,
+        "end": 5.04,
+        "type": "word"
+      },
+      {
+        "text": "的",
+        "start": 5.04,
+        "end": 5.52,
+        "type": "word"
+      }
+    ],
+    "transcription_id": "b02a5f5c17184f0e16a8",
+    "audio_duration_secs": 5.683
+  }
+]

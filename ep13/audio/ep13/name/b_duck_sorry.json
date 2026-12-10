@@ -1,0 +1,83 @@
+[
+  {
+    "language_code": "zh",
+    "language_probability": 1,
+    "text": "小黑对不起你的衣服我没买",
+    "words": [
+      {
+        "text": "小",
+        "start": 0.32,
+        "end": 0.8,
+        "type": "word"
+      },
+      {
+        "text": "黑",
+        "start": 0.8,
+        "end": 1.6,
+        "type": "word"
+      },
+      {
+        "text": "对",
+        "start": 2,
+        "end": 2.16,
+        "type": "word"
+      },
+      {
+        "text": "不",
+        "start": 2.16,
+        "end": 2.4,
+        "type": "word"
+      },
+      {
+        "text": "起",
+        "start": 2.4,
+        "end": 3.04,
+        "type": "word"
+      },
+      {
+        "text": "你",
+        "start": 3.52,
+        "end": 3.68,
+        "type": "word"
+      },
+      {
+        "text": "的",
+        "start": 3.68,
+        "end": 3.84,
+        "type": "word"
+      },
+      {
+        "text": "衣",
+        "start": 3.84,
+        "end": 4.16,
+        "type": "word"
+      },
+      {
+        "text": "服",
+        "start": 4.16,
+        "end": 4.72,
+        "type": "word"
+      },
+      {
+        "text": "我",
+        "start": 4.72,
+        "end": 4.76,
+        "type": "word"
+      },
+      {
+        "text": "没",
+        "start": 4.76,
+        "end": 5.04,
+        "type": "word"
+      },
+      {
+        "text": "买",
+        "start": 5.04,
+        "end": 5.6,
+        "type": "word"
+      }
+    ],
+    "transcription_id": "5f0b721a9e1a8e6360e5",
+    "audio_duration_secs": 5.944
+  }
+]
