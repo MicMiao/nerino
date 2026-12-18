@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>新年快乐！ · Il Capodanno cinese di Nerino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Atkinson+Hyperlegible:wght@400;700&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@700&display=swap">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  :root { --ok: #2f6a5a; --ok-soft: #d9e7e0; --no: #b3392b; --no-soft: #f4dcd6; --gold: #d9a21c; --sky: #3a6ea5; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-ui); }
+  main { max-width: 720px; margin: 0 auto; padding-block: calc(16px + env(safe-area-inset-top, 0px)) 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px; }
+  .back { color: var(--jade); font-weight: 700; text-decoration: none; justify-self: start; }
+  h1 { margin: 0; font: 400 clamp(2.6rem, 11vw, 3.8rem)/1 var(--font-brush); color: var(--jade-deep); }
+  h1 small { display: block; font: 700 1rem/1.4 var(--font-ui); color: var(--ink-soft); margin-top: 6px; }
+  .lead { margin: 0; line-height: 1.45; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tabs button { flex: 1 1 120px; min-height: 46px; background: transparent; color: var(--jade); }
+  .tabs button[aria-pressed="true"] { background: var(--jade); color: #fff; }
+  .zh { font-family: "Noto Serif SC", serif; font-weight: 700; }
+  .py { color: var(--jade); font-weight: 700; }
+  .it { color: var(--ink-soft); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; display: grid; gap: 14px; }
+  .center { justify-items: center; text-align: center; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  button.sound { min-height: 44px; border-radius: 999px; display: inline-flex; gap: 8px; align-items: center; padding-inline: 16px; }
+  button.sound svg { width: 22px; height: 22px; fill: currentColor; }
+  button.slow { background: transparent; color: var(--jade); border: 2px solid var(--jade); }
+  button.icon { min-height: 40px; min-width: 40px; padding: 0 10px; border-radius: 999px; display: inline-grid; place-items: center; }
+  button.icon svg { width: 20px; height: 20px; fill: currentColor; }
+
+  /* Passport */
+  .passport { background: #9b2d20; color: #fbeee0; border-radius: 22px; padding: 18px; display: grid; gap: 14px; box-shadow: 0 6px 0 #651a11; }
+  .passport header { display: flex; align-items: center; gap: 12px; }
+  .passport header svg { width: 74px; height: 50px; flex: none; }
+  .passport h2 { margin: 0; font: 400 1.9rem/1 var(--font-brush); color: #f6d77a; }
+  .passport h2 small { display: block; font: 700 0.9rem/1.3 var(--font-ui); color: #f6dccb; margin-top: 4px; }
+  .stops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stop { position: relative; background: #fbf1e0; color: var(--ink); border: 0; border-radius: 14px; min-height: 118px; padding: 10px 6px; display: grid; justify-items: center; align-content: start; gap: 2px; text-align: center; }
+  .stop:hover { background: #fffaf0; }
+  .stop .em { font-size: 1.8rem; line-height: 1.2; }
+  .stop .n { font-weight: 700; font-size: 0.95rem; line-height: 1.2; }
+  .stop .s { font-size: 0.8rem; color: var(--ink-soft); }
+  .stop .num { position: absolute; top: 6px; left: 8px; font-size: 0.75rem; font-weight: 700; color: var(--ink-faint); }
+  .seal { width: 60px; height: 70px; border-radius: 44% / 38%; border: 4px solid #e9c46a; color: #ffe08a; display: grid; place-items: center; font: 400 2rem/1 var(--font-brush); background: radial-gradient(circle at 50% 40%, #e0553f, #b3392b 70%); box-shadow: 0 0 16px #f6c85a99; }
+  .stop .seal { position: absolute; right: 5px; top: 5px; width: 30px; height: 35px; font-size: 1.05rem; border-width: 2px; box-shadow: 0 0 8px #f6c85a99; }
+  .stamp-in { animation: stamp 0.5s cubic-bezier(.2,1.8,.4,1) both; }
+  @keyframes stamp { 0% { transform: scale(.3); opacity: 0; filter: brightness(.4); } 60% { transform: scale(1.15) rotate(6deg); opacity: 1; } 80% { transform: rotate(-4deg); } 100% { transform: none; filter: none; } }
+  .pcount { font-size: 0.9rem; color: #f6dccb; text-align: center; margin: 0; }
+
+  /* Stop runner */
+  .runner-head { display: flex; align-items: center; gap: 10px; }
+  .runner-head .em { font-size: 2rem; }
+  .runner-head h2 { margin: 0; font-size: 1.35rem; line-height: 1.2; flex: 1; }
+  .runner-head h2 small { display: block; font-size: 0.9rem; color: var(--ink-soft); font-weight: 400; }
+  .steps { display: flex; gap: 6px; }
+  .steps span { flex: 1; text-align: center; font-size: 0.8rem; font-weight: 700; padding: 6px 2px; border-radius: 999px; background: var(--paper-deep); color: var(--ink-soft); }
+  .steps span.on { background: var(--jade); color: #fff; }
+  .steps span.done { background: var(--jade-soft); color: var(--jade-deep); }
+  .story { margin: 0; font-style: italic; color: var(--ink-soft); line-height: 1.45; }
+  .known { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.85rem; color: var(--ink-soft); }
+  .known b { font: 700 1rem "Noto Serif SC", serif; color: var(--ink); background: var(--jade-soft); border-radius: 8px; padding: 1px 7px; }
+
+  .word .big { font-size: clamp(3.2rem, 16vw, 4.6rem); line-height: 1.1; }
+  .word .py { font-size: 1.5rem; }
+  .word .it { font-size: 1.15rem; font-style: italic; }
+  .hook { background: #fdf3d6; border: 2px dashed var(--gold); border-radius: 14px; padding: 10px 14px; line-height: 1.45; text-align: left; width: 100%; }
+  .hook b { color: #8a6410; }
+  .dots { display: flex; gap: 6px; justify-content: center; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .dots i.on { background: var(--jade); }
+
+  .scene { margin: 0; font-size: 1.1rem; line-height: 1.45; }
+  .scene::before { content: "🎬 "; }
+  .opts { display: grid; gap: 10px; }
+  .opt { text-align: left; background: var(--paper); color: var(--ink); border: 3px solid var(--line); border-radius: 16px; padding: 10px 14px; display: grid; gap: 2px; min-height: 64px; }
+  .opt:hover:not(:disabled) { border-color: var(--ink-faint); background: var(--paper-deep); }
+  .opt .zh { font-size: 1.35rem; }
+  .opt .py { font-size: 0.95rem; }
+  .opt .it { font-size: 0.9rem; font-style: italic; }
+  .opt.right { background: var(--ok-soft); border-color: var(--ok); }
+  .opt.wrong { background: var(--no-soft); border-color: var(--no); }
+  .opt:disabled { cursor: default; opacity: 1; }
+  .verdict { margin: 0; font-size: 1.2rem; font-weight: 700; }
+  .verdict.ok { color: var(--ok); } .verdict.no { color: var(--no); }
+  .tag { display: inline-block; font-size: 0.82rem; font-weight: 700; color: var(--sky); background: #e3ecf6; border-radius: 999px; padding: 3px 10px; }
+  .extra { font-size: 0.9rem; color: var(--ink-soft); }
+
+  .target { min-height: 66px; border: 3px dashed var(--line); border-radius: 16px; padding: 8px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; width: 100%; }
+  .target.ok { border-style: solid; border-color: var(--ok); background: var(--ok-soft); }
+  .target.no { border-color: var(--no); animation: shake 0.4s; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .pool { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; min-height: 52px; }
+  .tile { background: #fff; color: var(--ink); border: 2px solid var(--ink-faint); border-radius: 12px; padding: 6px 12px; display: grid; justify-items: center; line-height: 1.15; box-shadow: 0 3px 0 var(--line); }
+  .tile .zh { font-size: 1.4rem; }
+  .tile small { font-size: 0.8rem; color: var(--jade); font-weight: 700; }
+  .tile:hover { background: #fffaf0; }
+
+  .done-seal { width: 112px; height: 132px; font-size: 3.8rem; border-width: 6px; }
+  .phrase { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+  .phrase:first-child { border-top: 0; }
+  .phrase .btns { display: flex; gap: 6px; grid-row: span 3; }
+  .phrase .zh { font-size: 1.25rem; }
+  .phrase .py { font-size: 0.95rem; }
+  .phrase .it { font-size: 0.92rem; }
+  .book h3 { margin: 6px 0 0; font-size: 1.15rem; display: flex; gap: 8px; align-items: center; }
+  .book .wordrow { display: flex; flex-wrap: wrap; gap: 8px; }
+  .book .wordrow button { background: var(--jade-soft); color: var(--ink); border: 0; border-radius: 12px; padding: 6px 10px; display: grid; justify-items: start; line-height: 1.2; text-align: left; }
+  .book .wordrow button .zh { font-size: 1.15rem; }
+  .book .wordrow button small { font-size: 0.78rem; color: var(--ink-soft); }
+
+  .stars { font-size: 2.4rem; letter-spacing: 4px; color: var(--gold); }
+  .progress { height: 10px; background: var(--paper-deep); border-radius: 999px; overflow: hidden; }
+  .progress i { display: block; height: 100%; background: var(--jade); width: 0; transition: width .3s; }
+  .note { font-size: 0.85rem; color: var(--ink-soft); text-align: center; margin: 0; }
+  .navbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; width: 100%; }
+  .navbar .pos { font-size: 0.85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .navbar button { min-height: 46px; }
+  .rvw { display: grid; justify-items: center; gap: 8px; width: 100%; }
+  .rvw.small { justify-items: start; }
+  .reveal { background: transparent; color: var(--jade); border: 2px dashed var(--jade); border-radius: 999px; min-height: 38px; padding: 2px 14px; font-size: 0.9rem; }
+  .rvw.small .reveal { min-height: 28px; padding: 0 10px; font-size: 0.8rem; border-width: 1.5px; }
+  .rv { display: grid; gap: 8px; justify-items: inherit; width: 100%; }
+  .passport .go { justify-self: end; background: #f6d77a; color: #7a2618; }
+  @media (prefers-reduced-motion: reduce) { .stamp-in, .target.no { animation: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></symbol>
+  </defs>
+</svg>
+<main>
+  <a class="back" href="../">← Nerino</a>
+  <header><h1>新年快乐！<small>Il Capodanno cinese di Nerino · 过春节！</small></h1></header>
+  <p class="lead">Il 6 febbraio 2027 è il Capodanno cinese, e Nerino lo passa a Pechino con la famiglia del Gatto. Festeggia con lui: <b>6 tappe, 17 parole nuove, 25 frasi</b> per fare gli auguri, stare a tavola con una famiglia cinese e scrivere ai tuoi amici cinesi, con la grammatica delle lezioni 1–14 (la 13 e la 14 le facciamo a gennaio). Ogni tappa finita accende una lanterna.</p>
+
+  <nav class="tabs" aria-label="Sezioni">
+    <button type="button" data-tab="trip" aria-pressed="true">La festa</button>
+    <button type="button" data-tab="book" aria-pressed="false">Frasario</button>
+    <button type="button" data-tab="quiz" aria-pressed="false">Ripasso</button>
+  </nav>
+
+  <section id="trip"></section>
+  <section id="book" hidden></section>
+  <section id="quiz" hidden></section>
+</main>
+<script src="data.js"></script>
+<script>
+const STOPS = TRIP.stops;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const SPK = '<svg aria-hidden="true"><use href="#speaker"/></svg>';
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+
+/* Audio: one element; "slow" keeps the pitch (preservesPitch), so the tones stay right. */
+const player = new Audio();
+player.preservesPitch = true;
+function play(id, slow = false) {
+  player.pause();
+  player.src = `audio/${id}.mp3`;
+  player.playbackRate = slow ? 0.7 : 1;
+  player.preservesPitch = true;
+  player.play().catch(() => {});
+}
+function soundButtons(id) {
+  return `<button type="button" class="sound" data-play="${id}">${SPK}<span>Ascolta</span></button>
+          <button type="button" class="sound slow" data-play="${id}" data-slow="1" title="Più lento">🐢 Lento</button>`;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-play]');
+  if (b) play(b.dataset.play, !!b.dataset.slow);
+});
+
+/* Tabs */
+const tabs = document.querySelectorAll('.tabs button');
+function showTab(name) {
+  player.pause();
+  tabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === name)));
+  for (const t of ['trip', 'book', 'quiz']) { $(t).hidden = t !== name; if (t !== name) $(t).innerHTML = ''; } // one set of ids (#next, #fb…) at a time
+  run = null; quiz = null;
+  if (name === 'trip') renderPassport();
+  if (name === 'book') renderBook();
+  if (name === 'quiz') renderQuizStart();
+  window.scrollTo({ top: 0 });
+}
+tabs.forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+/* ---------- Passport ---------- */
+let stamps = store.get('nerino-capodanno-stamps', []);
+function renderPassport(justStamped) {
+  const n = stamps.length;
+  const nextI = STOPS.findIndex((x) => !stamps.includes(x.id));
+  $('trip').innerHTML = `
+    <div class="passport">
+      <header>
+        <svg viewBox="0 0 220 150" aria-hidden="true"><g transform="translate(220 0) scale(-1 1)"><use href="../art/cast.svg#tp-legs2"/></g></svg>
+        <h2>灯笼 · Le lanterne<small>Tocca una tappa per cominciare. Meglio in ordine, ma puoi scegliere.</small></h2>
+      </header>
+      <div class="stops">
+        ${STOPS.map((s, i) => `
+          <button type="button" class="stop" data-stop="${i}">
+            <span class="num">${i + 1}</span>
+            <span class="em" aria-hidden="true">${s.emoji}</span>
+            <span class="n">${esc(s.name)}</span>
+            <span class="s">${s.words.length} parole · ${s.sentences.length} frasi</span>
+            ${stamps.includes(s.id) ? `<span class="seal${s.id === justStamped ? ' stamp-in' : ''}" aria-label="lanterna accesa">${s.seal}</span>` : ''}
+          </button>`).join('')}
+      </div>
+      <p class="pcount">${n === STOPS.length ? '🎉 Tutte le lanterne sono accese! Ora prova il Ripasso.' : `Lanterne accese: ${n} di ${STOPS.length}`}</p>
+      <button type="button" class="go" id="fwd">${nextI >= 0 ? `Tappa ${nextI + 1}: ${STOPS[nextI].emoji} ${esc(STOPS[nextI].name)}` : 'Ripasso'} →</button>
+    </div>`;
+  $('fwd').addEventListener('click', () => (nextI >= 0 ? startStop(nextI) : showTab('quiz')));
+  $('trip').querySelectorAll('.stop').forEach((b) => b.addEventListener('click', () => startStop(+b.dataset.stop)));
+}
+
+/* ---------- A stop: every screen in one list; ← → move freely ---------- */
+let run = null;
+function startStop(i, atEnd = false) {
+  const s = STOPS[i];
+  const order = shuffle(s.sentences.filter((x) => x.tiles && x.tiles.length >= 3)).slice(0, 2);
+  const list = [
+    ...s.words.map((w, k) => ({ t: 'w', w, k })),
+    ...shuffle(s.sentences).map((q) => ({ t: 's', q })),
+    ...order.map((q, k) => ({ t: 'o', q, k, n: order.length })),
+    { t: 'done' },
+  ];
+  run = { s, i, list, pos: atEnd ? list.length - 1 : 0 };
+  show();
+  $('trip').scrollIntoView({ block: 'start' });
+}
+function go(d) {
+  player.pause();
+  const p = run.pos + d;
+  if (p < 0) { if (run.i > 0) startStop(run.i - 1, true); else { const st = run.stamped; run = null; renderPassport(st); } return; }
+  if (p >= run.list.length) { if (run.i < STOPS.length - 1) startStop(run.i + 1); else showTab('quiz'); return; }
+  run.pos = p;
+  show();
+}
+function show() {
+  const sc = run.list[run.pos];
+  ({ w: renderWord, s: renderScene, o: renderOrder, done: finishStop })[sc.t](sc);
+}
+/* The ← / → bar at the bottom of every screen. → turns solid once there is nothing left to do on the screen. */
+function navBar(pos, n) {
+  return `<div class="navbar">
+    <button type="button" class="slow" id="back">← Indietro</button>
+    <span class="pos">${pos + 1} / ${n}</span>
+    <button type="button" class="slow" id="fwd">Avanti →</button></div>`;
+}
+function ready(label) {
+  const f = $('fwd');
+  f.classList.remove('slow');
+  if (label) f.textContent = `${label} →`;
+  f.focus({ preventScroll: true });
+}
+function head(step) {
+  const s = run.s;
+  const names = ['1 · Parole', '2 · Situazioni', '3 · In ordine'];
+  return `<div class="runner-head"><span class="em" aria-hidden="true">${s.emoji}</span>
+      <h2>${esc(s.name)} <small><span class="zh">${s.zh}</span> ${s.py}</small></h2>
+      <button type="button" class="slow" id="exit">Esci</button></div>
+    <div class="steps">${names.map((n, k) => `<span class="${k === step ? 'on' : k < step ? 'done' : ''}">${n}</span>`).join('')}</div>`;
+}
+function card(step, body) {
+  $('trip').innerHTML = `<div class="card">${head(step)}${body}${navBar(run.pos, run.list.length)}</div>`;
+  $('back').addEventListener('click', () => go(-1));
+  $('fwd').addEventListener('click', () => go(1));
+  $('exit').addEventListener('click', () => { player.pause(); const st = run.stamped; run = null; renderPassport(st); });
+}
+
+function renderWord(sc) {
+  const s = run.s, w = sc.w;
+  card(0, `
+    ${sc.k === 0 ? `<p class="story">${esc(s.intro)}</p>
+      <div class="known">Parole che conosci già e che userai qui: ${s.known.map((k) => `<b>${esc(k)}</b>`).join('')}</div>` : ''}
+    <div class="card center word" style="background:var(--paper)">
+      <div class="big zh">${w.zh}</div>
+      <div class="py">${w.py}</div>
+      <div class="row">${soundButtons(w.id)}</div>
+      ${reveal(`<div class="it">${esc(w.it)}</div><div class="hook"><b>💡 Trucco:</b> ${esc(w.hook)}</div>`, 'Traduzione e trucco')}
+    </div>
+    <div class="dots">${s.words.map((_, k) => `<i class="${k === sc.k ? 'on' : ''}"></i>`).join('')}</div>`);
+  ready();
+  play(w.id);
+}
+
+function renderScene(sc) {
+  const q = sc.q;
+  const opts = shuffle([{ ...q, right: true }, ...q.wrong]);
+  card(1, `
+    ${sc.retry ? '<p class="note" style="text-align:left;margin:0">🔁 Ci riproviamo: questa era sbagliata.</p>' : ''}
+    <p class="scene">${esc(q.scene)}</p>
+    <p style="margin:0;font-weight:700">Che cosa dici?</p>
+    <div class="opts">${opts.map((o, k) => `<button type="button" class="opt" data-k="${k}">
+        <span class="zh">${esc(o.zh)}</span><span class="py">${esc(o.py)}</span><span class="it" hidden>${esc(o.it)}</span></button>`).join('')}</div>
+    <div id="fb" class="center" style="display:grid;gap:8px" hidden></div>`);
+  const btns = [...$('trip').querySelectorAll('.opt')];
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const o = opts[+b.dataset.k];
+    btns.forEach((x, k) => { x.disabled = true; if (opts[k].right) x.classList.add('right'); });
+    if (!o.right) b.classList.add('wrong');
+    play(q.id);
+    if (!o.right) { // missed: it comes back once, after the other situations
+      const later = run.list.slice(run.pos + 1).some((x) => x.t === 's' && x.q === q);
+      if (!later) run.list.splice(run.list.findIndex((x) => x.t === 'o' || x.t === 'done'), 0, { t: 's', q, retry: true });
+    }
+    const fb = $('fb');
+    fb.hidden = false;
+    fb.innerHTML = `<p class="verdict ${o.right ? 'ok' : 'no'}">${o.right ? 'Giusto! 👏' : 'Quasi! Te la ripropongo più avanti.'}</p>
+      <div class="zh" style="font-size:1.6rem">${esc(q.zh)}</div>
+      <div class="py">${esc(q.py)}</div>
+      <span class="tag">📘 ${esc(q.tag)}</span>
+      <div class="row">${soundButtons(q.id)}</div>
+      ${reveal(`<div class="it" style="font-style:italic">${esc(q.it)}</div>${q.extra ? `<div class="extra">✚ ${esc(q.extra)}</div>` : ''}`, 'Traduzioni', 'opts')}`;
+    ready();
+  }));
+}
+
+function renderOrder(sc) {
+  const q = sc.q;
+  const st = { placed: [], tries: 0 };
+  let pool = shuffle(q.tiles.map((t, k) => ({ t, k })));
+  if (pool.every((x, j) => x.k === j)) pool = pool.slice(1).concat(pool[0]); // never start already solved
+  st.pool = pool;
+  const pyOf = (t) => tilePinyin(q, t);
+  card(2, `<div class="center" style="display:grid;gap:14px">
+    <p style="margin:0">Ascolta e metti le parole in ordine (${sc.k + 1} di ${sc.n}).</p>
+    <div class="row">${soundButtons(q.id)}</div>
+    ${reveal(`<div class="it" style="font-size:1.15rem;font-style:italic">«${esc(q.it)}»</div>`, 'Traduzione')}
+    <div class="target" id="target"></div>
+    <div class="pool" id="pool"></div>
+    <div id="fb" class="center" style="display:grid;gap:8px" hidden></div></div>`);
+  play(q.id);
+  const tileHtml = (x, j) => `<button type="button" class="tile" data-j="${j}"><span class="zh">${esc(x.t)}</span><small>${esc(pyOf(x.t))}</small></button>`;
+  const draw = () => {
+    $('target').innerHTML = st.placed.map(tileHtml).join('');
+    $('pool').innerHTML = st.pool.map(tileHtml).join('');
+    $('target').querySelectorAll('.tile').forEach((b) => b.addEventListener('click', () => { st.pool.push(st.placed.splice(+b.dataset.j, 1)[0]); draw(); }));
+    $('pool').querySelectorAll('.tile').forEach((b) => b.addEventListener('click', () => { st.placed.push(st.pool.splice(+b.dataset.j, 1)[0]); draw(); check(); }));
+  };
+  const check = () => {
+    if (st.pool.length) return;
+    const t = $('target');
+    if (st.placed.map((x) => x.t).join('') === q.tiles.join('')) {
+      t.classList.add('ok');
+      t.querySelectorAll('.tile').forEach((b) => { b.disabled = true; });
+      play(q.id);
+      $('fb').hidden = false;
+      $('fb').innerHTML = `<p class="verdict ok">Perfetto! 👏</p><span class="tag">📘 ${esc(q.tag)}</span>`;
+      ready(sc.k < sc.n - 1 ? 'Prossima frase' : 'Accendi la lanterna!');
+    } else {
+      st.tries++;
+      t.classList.remove('no'); void t.offsetWidth; t.classList.add('no');
+      setTimeout(() => {
+        if (st.tries >= 2) { // show the right order, then let them place it again
+          $('fb').hidden = false;
+          $('fb').innerHTML = `<p class="verdict no">Ecco l’ordine giusto:</p><div class="zh" style="font-size:1.5rem">${q.tiles.join(' ')}</div><div class="py">${esc(q.py)}</div>`;
+          play(q.id);
+        }
+        st.pool = shuffle(st.pool.concat(st.placed)); st.placed = []; draw();
+      }, 450);
+    }
+  };
+  draw();
+}
+/* Pinyin under each tile: take it from the whole sentence's pinyin, syllable by syllable. */
+const SYL = /[a-zA-ZüÜāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜĀÁǍÀĒÉĚÈŌÓǑÒ]+/g;
+function tilePinyin(q, tile) {
+  if (tile === 'WiFi') return 'WiFi';
+  const hz = [...q.zh].filter((c) => /\p{Script=Han}/u.test(c));
+  const syl = splitSyllables(q.py.replace('WiFi', ''));
+  // 儿 after a syllable ending in r (nǎr, zhèr) has no syllable of its own
+  const per = []; let p = 0;
+  for (let i = 0; i < hz.length; i++) {
+    if (hz[i] === '儿' && i > 0 && /r$/i.test(per[i - 1] || '')) per.push('');
+    else per.push(syl[p++] || '');
+  }
+  const start = hz.join('').indexOf(tile);
+  if (start < 0 || p !== syl.length) return '';
+  return per.slice(start, start + [...tile].length).filter(Boolean).join(' ').toLowerCase();
+}
+function splitSyllables(py) {
+  // Words like "xǐshǒujiān" hold several syllables: split before each consonant that starts a new syllable
+  const out = [];
+  for (const word of py.match(SYL) || []) {
+    const parts = word.match(/(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?[aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜAEIOU]+(?:ng|n(?![aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ])|r(?![aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]))?/gi) || [word];
+    out.push(...parts);
+  }
+  return out;
+}
+
+function finishStop() {
+  const s = run.s;
+  if (!stamps.includes(s.id)) { stamps.push(s.id); store.set('nerino-capodanno-stamps', stamps); run.stamped = s.id; }
+  const next = STOPS[run.i + 1];
+  card(3, `<div class="center" style="display:grid;gap:14px;justify-items:center">
+    <div class="seal done-seal stamp-in">${s.seal}</div>
+    <h2 style="margin:0">Tappa ${run.i + 1} completata!</h2>
+    <p style="margin:0">${s.emoji} ${esc(s.name)}: ecco le tue frasi. Ripetile ad alta voce.</p>
+    <div style="width:100%;text-align:left">${s.sentences.map(phraseRow).join('')}</div></div>`);
+  ready(next ? `${next.emoji} ${next.name}` : 'Ripasso');
+}
+function phraseRow(q) {
+  return `<div class="phrase">
+    <div class="btns"><button type="button" class="icon" data-play="${q.id}" aria-label="Ascolta">${SPK}</button><button type="button" class="icon slow" data-play="${q.id}" data-slow="1" aria-label="Ascolta lento">🐢</button></div>
+    <span class="zh">${esc(q.zh)}</span><span class="py">${esc(q.py)}</span>${reveal(`<span class="it">${esc(q.it)}</span>`, 'Traduzione', '', true)}</div>`;
+}
+
+/* ---------- Phrasebook ---------- */
+function renderBook() {
+  $('book').innerHTML = `<div class="card book">
+    <p style="margin:0">Tutte le parole e le frasi della festa. Tienile sul cellulare: a febbraio servono davvero, anche per gli auguri su WeChat!</p>
+    <button type="button" class="slow" id="allit" style="justify-self:start">👁 Mostra tutte le traduzioni</button>
+    ${STOPS.map((s) => `
+      <h3><span aria-hidden="true">${s.emoji}</span> ${esc(s.name)}</h3>
+      <div class="wordrow">${s.words.map((w) => `<button type="button" data-play="${w.id}"><span class="zh">${w.zh}</span><small>${w.py}<span class="wit" hidden> · ${esc(w.it)}</span></small></button>`).join('')}</div>
+      <div>${s.sentences.map(phraseRow).join('')}</div>`).join('')}
+  </div>`;
+  $('allit').addEventListener('click', () => {
+    $('book').querySelectorAll('[data-reveal]').forEach((r) => r.click());
+    $('book').querySelectorAll('.wit').forEach((x) => { x.hidden = false; });
+    $('allit').hidden = true;
+  });
+}
+
+/* ---------- Review: hear it, pick the meaning ---------- */
+const ALL = STOPS.flatMap((s) => [...s.words.map((w) => ({ ...w, kind: 'w' })), ...s.sentences.map((q) => ({ ...q, kind: 's' }))]);
+let quiz = null;
+function renderQuizStart() {
+  const best = store.get('nerino-capodanno-best', null);
+  $('quiz').innerHTML = `<div class="card center">
+    <h2 style="margin:0">Ascolta e capisci</h2>
+    <p style="margin:0">Senti una parola o una frase della festa: che cosa vuol dire? 10 domande. Gli errori tornano alla fine.</p>
+    ${best != null ? `<p class="note">Il tuo record: ${best} su 10 al primo colpo</p>` : ''}
+    <button type="button" id="qstart">Inizia</button>
+  </div>`;
+  $('qstart').addEventListener('click', startQuiz);
+}
+function startQuiz() {
+  quiz = { list: shuffle(ALL).slice(0, 10), pos: 0, first: new Map() };
+  renderQuizQ();
+}
+function qgo(d) {
+  player.pause();
+  const p = quiz.pos + d;
+  if (p < 0) { quiz = null; renderQuizStart(); return; }
+  quiz.pos = p;
+  if (p >= quiz.list.length) endQuiz(); else renderQuizQ();
+}
+function renderQuizQ() {
+  const q = quiz.list[quiz.pos];
+  const same = ALL.filter((x) => x.kind === q.kind && x.id !== q.id && x.it !== q.it);
+  const opts = shuffle([q, ...shuffle(same).slice(0, 3)]);
+  $('quiz').innerHTML = `<div class="card center">
+    <div class="row">${soundButtons(q.id)}</div>
+    <div id="reveal" hidden></div>
+    <div class="opts" style="width:100%">${opts.map((o, k) => `<button type="button" class="opt" data-k="${k}"><span>${esc(o.it)}</span></button>`).join('')}</div>
+    <div id="fb" class="center" style="display:grid;gap:8px" hidden></div>
+    <p class="note">Non leggi niente prima di rispondere: solo l’orecchio! 👂</p>
+    ${navBar(quiz.pos, quiz.list.length)}
+  </div>`;
+  $('back').addEventListener('click', () => qgo(-1));
+  $('fwd').addEventListener('click', () => qgo(1));
+  play(q.id);
+  const btns = [...$('quiz').querySelectorAll('.opt')];
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const right = opts[+b.dataset.k].id === q.id;
+    btns.forEach((x, k) => { x.disabled = true; if (opts[k].id === q.id) x.classList.add('right'); });
+    if (!right) b.classList.add('wrong');
+    if (!quiz.first.has(q.id)) quiz.first.set(q.id, right);
+    if (!right && !quiz.list.slice(quiz.pos + 1).includes(q)) quiz.list.push(q); // comes back at the end
+    $('reveal').hidden = false;
+    $('reveal').innerHTML = `<div class="zh" style="font-size:1.8rem">${esc(q.zh)}</div><div class="py">${esc(q.py)}</div>`;
+    $('fb').hidden = false;
+    $('fb').innerHTML = `<p class="verdict ${right ? 'ok' : 'no'}">${right ? 'Giusto! 👏' : 'No, torna alla fine.'}</p>`;
+    ready();
+  }));
+}
+function endQuiz() {
+  const r = [...quiz.first.values()].filter(Boolean).length;
+  const best = store.get('nerino-capodanno-best', 0);
+  if (r > best) store.set('nerino-capodanno-best', r);
+  const st = r >= 9 ? 3 : r >= 6 ? 2 : 1;
+  $('quiz').innerHTML = `<div class="card center">
+    <h2 style="margin:0">${r} su 10 al primo colpo</h2>
+    <div class="stars">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</div>
+    <p style="margin:0">${r >= 9 ? 'Sei pronto per il Capodanno! 🧧' : r >= 6 ? 'Bene! Ancora un giro e sei pronto.' : 'Riascolta il Frasario e riprova: si migliora in fretta.'}</p>
+    <div class="row"><button type="button" class="slow" id="back">← Indietro</button><button type="button" id="again">Ancora</button><button type="button" class="slow" id="tobook">Frasario</button></div>
+  </div>`;
+  $('back').addEventListener('click', () => qgo(-1));
+  $('again').addEventListener('click', startQuiz);
+  $('tobook').addEventListener('click', () => showTab('book'));
+}
+
+/* Italian is hidden until a tap. mode "opts" also uncovers the Italian under the answer options. */
+function reveal(inner, label, mode = '', small = false) {
+  return `<div class="rvw${small ? ' small' : ''}"><button type="button" class="reveal" data-reveal="${mode}">👁 ${label}</button><div class="rv" hidden>${inner}</div></div>`;
+}
+document.addEventListener('click', (e) => {
+  const r = e.target.closest('[data-reveal]');
+  if (!r) return;
+  r.hidden = true;
+  r.nextElementSibling.hidden = false;
+  if (r.dataset.reveal === 'opts') r.closest('.card').querySelectorAll('.opt .it').forEach((x) => { x.hidden = false; });
+});
+
+/* Keyboard (computer / projector): ← back, → forward, Enter = forward when the screen is done */
+document.addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const vis = (id) => [...document.querySelectorAll('#' + id)].find((b) => !b.closest('[hidden]'));
+  const b = e.key === 'ArrowLeft' ? vis('back') : e.key === 'ArrowRight' ? vis('fwd') : e.key === 'Enter' && document.activeElement?.id !== 'fwd' && vis('fwd') && !vis('fwd').classList.contains('slow') ? vis('fwd') : null;
+  if (b) { e.preventDefault(); b.click(); }
+});
+renderPassport();
+</script>
+</body>
+</html>
